@@ -1,0 +1,68 @@
+import { ClerkProvider } from "@clerk/nextjs";
+import type { Metadata } from "next";
+import { Inter, Manrope } from "next/font/google";
+import { notFound } from "next/navigation";
+import { lang as langParam } from "next/root-params";
+import { ConvexClientProvider } from "@/components/providers/convex-client-provider";
+import { I18nProvider } from "@/components/providers/i18n-provider";
+import { SessionSync } from "@/components/providers/session-sync";
+import { clerkAppearance } from "@/lib/clerk-appearance";
+import { clerkLocalization } from "@/lib/clerk-localization";
+import { defaultLocale, isLocale, locales } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import "../globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+function siteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await langParam();
+  const t = getDictionary(isLocale(lang) ? lang : defaultLocale);
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: t.meta.title, template: "%s · Vigor" },
+    description: t.meta.description,
+    alternates: { languages: { en: "/en", es: "/es" } },
+    // Sample claims and testimonials must not be indexed until the site goes live.
+    robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const t = getDictionary(lang);
+
+  return (
+    <html lang={lang} data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable}`}>
+      <body>
+        <ClerkProvider
+          appearance={clerkAppearance}
+          localization={clerkLocalization(lang, t)}
+          signInUrl={`/${lang}/sign-in`}
+          signUpUrl={`/${lang}/sign-up`}
+          signInFallbackRedirectUrl={`/${lang}/account`}
+          signUpFallbackRedirectUrl={`/${lang}/account`}
+          afterSignOutUrl={`/${lang}`}
+        >
+          <ConvexClientProvider>
+            <I18nProvider locale={lang} dictionary={t}>
+              <SessionSync />
+              {children}
+            </I18nProvider>
+          </ConvexClientProvider>
+        </ClerkProvider>
+      </body>
+    </html>
+  );
+}

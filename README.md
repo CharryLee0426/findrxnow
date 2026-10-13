@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vigor — official website
 
-## Getting Started
+Marketing site, ED questionnaire and patient dashboard for Vigor. Next.js 16 (App Router, Cache Components), Clerk for auth, Convex for data, English and Spanish.
 
-First, run the development server:
+## Environments
+
+Everything still runs on development services:
+
+- **Clerk**: development instance of the "Vigor" application (`pk_test_…` keys).
+- **Convex**: dev deployment of the `findrxnow` project (team `charry-lee`), shared by local dev and Vercel. It needs `CLERK_JWT_ISSUER_DOMAIN` (the Clerk Frontend API URL), set with `npx convex env set`.
+- **Vercel**: project `charrylees-projects/findrxnow`, connected to this GitHub repo. Production and Preview env vars hold the Clerk test keys, `NEXT_PUBLIC_CONVEX_URL` (the Convex dev deployment) and `ENABLE_INTERNAL_TOOLS=true`. Pages are `noindex` unless `ALLOW_INDEXING=true`.
+
+## Run locally
+
+Two processes, in separate terminals:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run convex   # syncs convex/ to the Convex dev deployment and watches for changes
+npm run dev      # Next.js on http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env.local` (git-ignored) holds the Clerk keys, the Convex deployment and `ENABLE_INTERNAL_TOOLS`. Browse stored data with `npx convex dashboard`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Deploy the working tree with `npx vercel deploy` (preview). Convex functions are not deployed by Vercel builds; `npm run convex` pushes them.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+| Path | |
+| --- | --- |
+| `/` | Redirects to `/en` or `/es`: saved choice (`NEXT_LOCALE` cookie, or the signed-in user's saved language) first, then the browser language |
+| `/[lang]` | Homepage — science, comparison, process, testimonials |
+| `/[lang]/get-started` | Questionnaire (SHIM / IIEF-5 scoring) and result |
+| `/[lang]/sign-in`, `/[lang]/sign-up` | Clerk — email, Google, Apple, Facebook, X |
+| `/[lang]/account` | Patient dashboard (signed in only) |
+| `/[lang]/internal` | QA console: every result, the questionnaire and the dashboard with mock data. Available in `next dev`; production builds need `ENABLE_INTERNAL_TOOLS=true` |
 
-To learn more about Next.js, take a look at the following resources:
+## How data flows
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Questionnaire answers are scored in `src/lib/assessment.ts`, shared by the browser and Convex (the server recomputes the score).
+- Signed-out submissions are stored anonymously with a hashed one-time claim token; the token stays in the browser and `SessionSync` attaches the assessment to the account after sign-up or sign-in.
+- Clerk session tokens carry `aud: "convex"` plus `name`/`email`/`picture` claims (instance config), which Convex verifies via `convex/auth.config.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing sign-up without real email
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Dev Clerk instances accept any address containing `+clerk_test` (e.g. `jane+clerk_test@example.com`) with the verification code `424242`.

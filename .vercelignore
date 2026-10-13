@@ -1,0 +1,7 @@
+.env*
+.clerk
+.convex
+.next
+node_modules
+research_notes
+reports
