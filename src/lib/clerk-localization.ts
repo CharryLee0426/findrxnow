@@ -5,7 +5,7 @@ import type { Dictionary } from "./i18n/dictionaries";
 
 type ClerkLocalization = NonNullable<NextClerkProviderProps["localization"]>;
 
-/** Clerk's built-in strings for the locale, with the sign-in/sign-up start screens using Vigor copy. */
+/** Clerk's built-in strings for the locale, with the sign-in/sign-up start screens using the site's own copy. */
 export function clerkLocalization(locale: Locale, t: Dictionary): ClerkLocalization {
   const base: ClerkLocalization = locale === "es" ? esMX : {};
   return {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Lock, XMark } from "@/components/ui/icons";
-import type { Locale } from "@/lib/i18n/config";
+import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
@@ -30,7 +30,7 @@ export function MinimalHeader({
           <LanguageSwitcher />
           {children ?? (
             <Link
-              href={`/${locale}`}
+              href={localizedPath(locale)}
               aria-label={t.common.exit}
               title={t.common.exit}
               className="grid size-9 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:text-ink"

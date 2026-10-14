@@ -5,6 +5,7 @@ import { useI18n } from "@/components/providers/i18n-provider";
 import { Alert, CheckCircle, HeartPulse, Lock, Sparkle, Stethoscope } from "@/components/ui/icons";
 import { PillLink } from "@/components/ui/pill-button";
 import type { AssessmentResult, Severity } from "@/lib/assessment";
+import { localizedPath } from "@/lib/i18n/config";
 import { format, formatList } from "@/lib/i18n/format";
 import { ScoreGauge } from "./score-gauge";
 
@@ -37,6 +38,8 @@ export function AssessmentResultView({
 }) {
   const { locale, t } = useI18n();
   const r = t.result;
+  const accountPath = localizedPath(locale, "/account");
+  const afterAuth = `?redirect_url=${encodeURIComponent(accountPath)}`;
 
   return (
     <div className="animate-fade-up">
@@ -75,7 +78,7 @@ export function AssessmentResultView({
           )}
 
           {signedIn ? (
-            <PillLink href={`/${locale}/account`} size="lg" className="mt-8 w-full sm:w-auto">
+            <PillLink href={accountPath} size="lg" className="mt-8 w-full sm:w-auto">
               {r.treat.dashboard}
             </PillLink>
           ) : (
@@ -89,11 +92,11 @@ export function AssessmentResultView({
                 ))}
               </ul>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <PillLink href={`/${locale}/sign-up?redirect_url=${encodeURIComponent(`/${locale}/account`)}`} size="lg">
+                <PillLink href={localizedPath(locale, "/sign-up") + afterAuth} size="lg">
                   {r.treat.primary}
                 </PillLink>
                 <Link
-                  href={`/${locale}/sign-in?redirect_url=${encodeURIComponent(`/${locale}/account`)}`}
+                  href={localizedPath(locale, "/sign-in") + afterAuth}
                   className="text-center text-[14px] font-semibold text-brand-600 underline-offset-4 hover:underline"
                 >
                   {r.treat.secondary}
@@ -134,7 +137,7 @@ export function AssessmentResultView({
           <p className="mt-5 text-[14px] text-muted">{r.healthy.note}</p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <PillLink href={`/${locale}`} size="lg">
+            <PillLink href={localizedPath(locale)} size="lg">
               {r.healthy.home}
             </PillLink>
             <button

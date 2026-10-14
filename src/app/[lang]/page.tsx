@@ -1,14 +1,22 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { lang as langParam } from "next/root-params";
+import { Benefits } from "@/components/home/benefits";
 import { Comparison } from "@/components/home/comparison";
-import { FinalCta } from "@/components/home/final-cta";
 import { Hero } from "@/components/home/hero";
 import { Process } from "@/components/home/process";
+import { SafetyInfo } from "@/components/home/safety-info";
 import { Science } from "@/components/home/science";
-import { Testimonials } from "@/components/home/testimonials";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
-import { isLocale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localeAlternates } from "@/lib/i18n/metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await langParam();
+  return { alternates: localeAlternates(isLocale(lang) ? lang : defaultLocale, "/") };
+}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -19,12 +27,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Navbar />
       <main id="main">
-        <Hero />
+        <Hero t={t} locale={lang} />
         <Science t={t} />
+        <Benefits t={t} />
         <Comparison t={t} />
         <Process t={t} locale={lang} />
-        <Testimonials t={t} />
-        <FinalCta t={t} locale={lang} />
+        <SafetyInfo t={t} />
       </main>
       <Footer t={t} locale={lang} />
     </>

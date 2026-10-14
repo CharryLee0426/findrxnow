@@ -6,7 +6,7 @@ import { lang as langParam } from "next/root-params";
 import { AccountDashboard } from "@/components/account/account-dashboard";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
-import { defaultLocale, isLocale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, localizedPath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,7 +26,7 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/account
           <Logo locale={lang} />
           <div className="flex items-center gap-3">
             <Link
-              href={`/${lang}/get-started`}
+              href={localizedPath(lang, "/get-started")}
               className="hidden h-9 items-center whitespace-nowrap rounded-full px-4 text-[12px] font-semibold text-ink ring-1 ring-line transition-colors hover:bg-canvas sm:inline-flex"
             >
               {t.account.takeAssessment}

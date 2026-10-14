@@ -1,7 +1,7 @@
 import { lang as langParam } from "next/root-params";
 import { Logo } from "@/components/site/logo";
 import { PillLink } from "@/components/ui/pill-button";
-import { defaultLocale, isLocale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, localizedPath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 export default async function NotFound() {
@@ -15,7 +15,7 @@ export default async function NotFound() {
       <p className="mt-12 font-display text-[120px] font-extrabold leading-none tracking-[-0.08em] text-brand-600">404</p>
       <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink">{t.notFound.title}</h1>
       <p className="mt-3 max-w-sm text-ink-soft">{t.notFound.body}</p>
-      <PillLink href={`/${locale}`} className="mt-8">
+      <PillLink href={localizedPath(locale)} className="mt-8">
         {t.notFound.cta}
       </PillLink>
     </main>

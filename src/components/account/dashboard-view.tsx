@@ -14,13 +14,14 @@ import {
   Lock,
   Mail,
   Package,
-  Phone,
   Stethoscope,
   XBrandMark,
 } from "@/components/ui/icons";
 import { QUESTION_STEPS, SHIM_SCALES, type AssessmentAnswers, type HealthCondition, type Severity } from "@/lib/assessment";
+import { localizedPath } from "@/lib/i18n/config";
 import { format, formatDate } from "@/lib/i18n/format";
 import type { StepStatus, TreatmentProgress } from "@/lib/progress";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 export type SignInProvider = "email" | "google" | "apple" | "facebook" | "x";
 
@@ -225,7 +226,7 @@ function AssessmentDetails({ assessment, loading }: { assessment: DashboardAsses
     return (
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-canvas px-4 py-3 text-[13px] text-muted ring-1 ring-line">
         {t.account.noAssessment}
-        <Link href={`/${locale}/get-started`} className="font-semibold text-brand-600 hover:underline">
+        <Link href={localizedPath(locale, "/get-started")} className="font-semibold text-brand-600 hover:underline">
           {t.account.takeAssessment}
         </Link>
       </div>
@@ -393,16 +394,15 @@ function ProfileCard({
       <section className="rounded-[2rem] bg-navy-950 p-6 text-white shadow-card sm:p-7">
         <p className="font-display text-lg font-bold">{acc.helpTitle}</p>
         <p className="mt-1 text-[13px] text-white/65">{acc.helpBody}</p>
-        <div className="mt-4 space-y-2 text-[13px]">
-          <a href={`mailto:${t.footer.email}`} className="flex items-center gap-2 text-white/85 hover:text-white">
-            <Mail className="size-4" />
-            {t.footer.email}
-          </a>
-          <a href={`tel:${t.footer.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 text-white/85 hover:text-white">
-            <Phone className="size-4" />
-            {t.footer.phone}
-          </a>
-        </div>
+        {SUPPORT_EMAIL && (
+          <div className="mt-4 text-[13px]">
+            <p className="text-white/65">{acc.helpEmail}</p>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-1.5 flex items-center gap-2 text-white/85 hover:text-white">
+              <Mail className="size-4" />
+              {SUPPORT_EMAIL}
+            </a>
+          </div>
+        )}
       </section>
     </aside>
   );

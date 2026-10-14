@@ -18,7 +18,7 @@ import {
   SHIM_VALUES,
   type AssessmentAnswers,
 } from "@/lib/assessment";
-import { isLocale, localeLabels, locales, type Locale } from "@/lib/i18n/config";
+import { isLocale, localeLabels, localizedPath, locales, type Locale } from "@/lib/i18n/config";
 import { forgetLocale, readRememberedLocale } from "@/lib/i18n/preference";
 import { previewQuery, scenarioAnswers, type PreviewSpec } from "@/lib/internal-preview";
 import {
@@ -80,7 +80,7 @@ export function InternalConsole() {
         : tab === "dashboard"
           ? { view: "dashboard", user: mockUser, assessment: dashboardAssessment, progress }
           : null;
-  const previewSrc = spec ? `/${previewLocale}/internal/preview?${previewQuery(spec)}` : null;
+  const previewSrc = spec ? `${localizedPath(previewLocale, "/internal/preview")}?${previewQuery(spec)}` : null;
 
   return (
     <div className="min-h-[100svh] bg-canvas">
@@ -413,7 +413,7 @@ function ToolsPanel() {
   const [cleared, setCleared] = useState<string | null>(null);
   const rememberedLocale = isClient ? readRememberedLocale() : null;
 
-  const routes = ["", "/get-started", "/sign-in", "/sign-up", "/account", "/internal"];
+  const routes = ["/", "/get-started", "/sign-in", "/sign-up", "/account", "/internal"];
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -482,18 +482,20 @@ function ToolsPanel() {
       <Panel title={it.tools.routes}>
         <div className="grid grid-cols-2 gap-x-6 gap-y-2">
           {locales.map((code) =>
-            routes.map((route) => (
-              <a
-                key={`${code}${route}`}
-                href={`/${code}${route}`}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-[12px] text-brand-600 hover:underline"
-              >
-                /{code}
-                {route}
-              </a>
-            )),
+            routes.map((route) => {
+              const href = localizedPath(code, route);
+              return (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-[12px] text-brand-600 hover:underline"
+                >
+                  {href}
+                </a>
+              );
+            }),
           )}
         </div>
       </Panel>

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
-import { AppleMark, CheckCircle, FacebookMark, GoogleMark, Mail, Star, XBrandMark, XMark } from "@/components/ui/icons";
-import type { Locale } from "@/lib/i18n/config";
+import { AppleMark, CheckCircle, FacebookMark, GoogleMark, Mail, Shield, XBrandMark, XMark } from "@/components/ui/icons";
+import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { PendingAssessmentBanner } from "./pending-banner";
 
@@ -45,15 +45,13 @@ export function AuthShell({
             ))}
           </ul>
         </div>
-        <figure className="relative max-w-md rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur">
-          <span className="flex gap-0.5 text-amber-400" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, i) => (
-              <Star key={i} className="size-4" />
-            ))}
-          </span>
-          <blockquote className="mt-3 text-[15px] leading-relaxed text-white/85">{a.quote}</blockquote>
-          <figcaption className="mt-3 text-[13px] text-white/50">{a.quoteAuthor}</figcaption>
-        </figure>
+        <div className="relative flex max-w-md gap-4 rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur">
+          <Shield className="size-6 shrink-0 text-heat-300" />
+          <div>
+            <p className="text-[15px] font-semibold">{a.noteTitle}</p>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-white/70">{a.note}</p>
+          </div>
+        </div>
       </aside>
 
       <main id="main" className="flex flex-col bg-white">
@@ -64,7 +62,7 @@ export function AuthShell({
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
             <Link
-              href={`/${locale}`}
+              href={localizedPath(locale)}
               aria-label={t.common.exit}
               title={t.common.exit}
               className="grid size-9 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:text-ink"

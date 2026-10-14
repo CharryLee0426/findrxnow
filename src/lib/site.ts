@@ -1,0 +1,14 @@
+export const SITE_NAME = "FindRxNow";
+
+/**
+ * Monitored support inbox, set with NEXT_PUBLIC_SUPPORT_EMAIL. Contact links stay hidden while it is empty,
+ * so the site never points visitors at an address nobody reads.
+ */
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null;
+
+/** Public sources behind the mechanism, comparison and safety copy. */
+export const EVIDENCE_LINKS = {
+  mechanism: "https://pubmed.ncbi.nlm.nih.gov/1378650/",
+  viagraLabel: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b0be196-0c62-461c-94f4-9a35339b4501",
+  cialisLabel: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=bcd8f8ab-81a2-4891-83db-24a0b0e25895",
+} as const;

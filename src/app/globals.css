@@ -40,31 +40,11 @@
   --shadow-float: 0 2px 6px rgb(15 23 42 / 0.05), 0 40px 90px -40px rgb(15 23 42 / 0.35);
   --shadow-glow: 0 12px 32px -10px rgb(37 99 235 / 0.6);
 
-  --animate-marquee: marquee var(--marquee-duration, 70s) linear infinite;
-  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 70s) linear infinite;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   --animate-blink: blink 1.6s ease-in-out infinite;
   --animate-scroll-dot: scroll-dot 1.8s ease-in-out infinite;
-  --animate-cell-drift: cell-drift 5s ease-in-out infinite;
-  --animate-spin-slow: spin 18s linear infinite;
 
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-  @keyframes marquee-reverse {
-    from {
-      transform: translate3d(-50%, 0, 0);
-    }
-    to {
-      transform: translate3d(0, 0, 0);
-    }
-  }
   @keyframes fade-up {
     from {
       opacity: 0;
@@ -94,22 +74,11 @@
       opacity: 0.25;
     }
   }
-  @keyframes cell-drift {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    50% {
-      transform: translate(7px, -5px) rotate(18deg);
-    }
-  }
   @keyframes reveal-in {
     from {
-      opacity: 0;
-      transform: translateY(36px) scale(0.985);
+      transform: translateY(28px) scale(0.985);
     }
     to {
-      opacity: 1;
       transform: none;
     }
   }
@@ -166,12 +135,17 @@
 }
 
 @layer components {
-  /* Scroll-linked entrance; browsers without scroll-driven animations simply show the content. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+  /*
+   * Scroll-linked entrance. Motion only, never opacity: content must be visible before it scrolls into view
+   * (full-page screenshots, first paint, reduced motion, browsers without scroll-driven animations).
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%;
+      }
     }
   }
 
@@ -201,9 +175,5 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-  }
-
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
 }

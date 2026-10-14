@@ -5,10 +5,12 @@ import { AssessmentExperience } from "@/components/assessment/assessment-experie
 import { MinimalHeader } from "@/components/site/minimal-header";
 import { defaultLocale, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localeAlternates } from "@/lib/i18n/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await langParam();
-  return { title: getDictionary(isLocale(lang) ? lang : defaultLocale).meta.getStarted };
+  const locale = isLocale(lang) ? lang : defaultLocale;
+  return { title: getDictionary(locale).meta.getStarted, alternates: localeAlternates(locale, "/get-started") };
 }
 
 export default async function GetStartedPage({ params }: PageProps<"/[lang]/get-started">) {

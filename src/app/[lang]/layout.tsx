@@ -8,8 +8,9 @@ import { I18nProvider } from "@/components/providers/i18n-provider";
 import { SessionSync } from "@/components/providers/session-sync";
 import { clerkAppearance } from "@/lib/clerk-appearance";
 import { clerkLocalization } from "@/lib/clerk-localization";
-import { defaultLocale, isLocale, locales } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, localizedPath, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { SITE_NAME } from "@/lib/site";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -30,10 +31,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = getDictionary(isLocale(lang) ? lang : defaultLocale);
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: t.meta.title, template: "%s · Vigor" },
+    title: { default: t.meta.title, template: `%s · ${SITE_NAME}` },
     description: t.meta.description,
-    alternates: { languages: { en: "/en", es: "/es" } },
-    // Sample claims and testimonials must not be indexed until the site goes live.
+    // Nothing is indexed until the site goes live with verified product details.
     robots: process.env.ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
   };
 }
@@ -49,11 +49,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <ClerkProvider
           appearance={clerkAppearance}
           localization={clerkLocalization(lang, t)}
-          signInUrl={`/${lang}/sign-in`}
-          signUpUrl={`/${lang}/sign-up`}
-          signInFallbackRedirectUrl={`/${lang}/account`}
-          signUpFallbackRedirectUrl={`/${lang}/account`}
-          afterSignOutUrl={`/${lang}`}
+          signInUrl={localizedPath(lang, "/sign-in")}
+          signUpUrl={localizedPath(lang, "/sign-up")}
+          signInFallbackRedirectUrl={localizedPath(lang, "/account")}
+          signUpFallbackRedirectUrl={localizedPath(lang, "/account")}
+          afterSignOutUrl={localizedPath(lang)}
         >
           <ConvexClientProvider>
             <I18nProvider locale={lang} dictionary={t}>

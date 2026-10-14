@@ -1,6 +1,6 @@
 import type { NextClerkProviderProps } from "@clerk/nextjs/types";
 
-/** Matches Clerk's prebuilt components to the Vigor design system (see globals.css tokens). */
+/** Matches Clerk's prebuilt components to the site's design system (see globals.css tokens). */
 export const clerkAppearance: NextClerkProviderProps["appearance"] = {
   cssLayerName: "clerk",
   variables: {

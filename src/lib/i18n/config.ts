@@ -41,12 +41,23 @@ export function negotiateLocale(acceptLanguage: string | null | undefined): Loca
   return defaultLocale;
 }
 
-/** Replaces (or adds) the locale segment of a pathname: ("/en/account", "es") -> "/es/account". */
+/**
+ * Public URL of a page in a locale. English lives at the root, other locales under their prefix:
+ * ("en", "/get-started") -> "/get-started", ("es", "/get-started") -> "/es/get-started", ("es", "/#science") -> "/es#science".
+ */
+export function localizedPath(locale: Locale, path = "/"): string {
+  if (locale === defaultLocale) return path;
+  const prefix = `/${locale}`;
+  return path === "/" || path.startsWith("/#") || path.startsWith("/?") ? prefix + path.slice(1) : prefix + path;
+}
+
+/** Removes a leading locale segment: "/es/account" -> "/account", "/es" -> "/", "/account" -> "/account". */
+export function stripLocale(pathname: string): string {
+  const [, first, ...rest] = pathname.split("/");
+  return isLocale(first) ? `/${rest.join("/")}` : pathname || "/";
+}
+
+/** The same page in another locale: ("/es/account", "en") -> "/account", ("/account", "es") -> "/es/account". */
 export function switchLocaleInPath(pathname: string, locale: Locale): string {
-  const segments = pathname.split("/");
-  if (isLocale(segments[1])) {
-    segments[1] = locale;
-    return segments.join("/") || `/${locale}`;
-  }
-  return `/${locale}${pathname === "/" ? "" : pathname}`;
+  return localizedPath(locale, stripLocale(pathname));
 }

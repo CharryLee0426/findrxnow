@@ -2,8 +2,9 @@ import { SignUp } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { lang as langParam } from "next/root-params";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { defaultLocale, isLocale } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, localizedPath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localeAlternates } from "@/lib/i18n/metadata";
 
 async function currentLocale() {
   const lang = await langParam();
@@ -11,7 +12,8 @@ async function currentLocale() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: getDictionary(await currentLocale()).meta.signUp };
+  const locale = await currentLocale();
+  return { title: getDictionary(locale).meta.signUp, alternates: localeAlternates(locale, "/sign-up") };
 }
 
 export default async function SignUpPage() {
@@ -20,9 +22,9 @@ export default async function SignUpPage() {
     <AuthShell mode="sign-up" t={getDictionary(locale)} locale={locale}>
       <SignUp
         routing="path"
-        path={`/${locale}/sign-up`}
-        signInUrl={`/${locale}/sign-in`}
-        fallbackRedirectUrl={`/${locale}/account`}
+        path={localizedPath(locale, "/sign-up")}
+        signInUrl={localizedPath(locale, "/sign-in")}
+        fallbackRedirectUrl={localizedPath(locale, "/account")}
       />
     </AuthShell>
   );

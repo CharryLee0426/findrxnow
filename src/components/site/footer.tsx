@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Mail, Phone } from "@/components/ui/icons";
-import type { Locale } from "@/lib/i18n/config";
+import { Mail } from "@/components/ui/icons";
+import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
@@ -11,18 +12,19 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
     {
       title: f.product,
       links: [
-        { label: t.nav.science, href: `/${locale}#science` },
-        { label: t.nav.process, href: `/${locale}#process` },
-        { label: t.nav.testimonials, href: `/${locale}#testimonials` },
-        { label: t.common.getStarted, href: `/${locale}/get-started` },
+        { label: t.nav.science, href: localizedPath(locale, "/#science") },
+        { label: t.nav.compare, href: localizedPath(locale, "/#compare") },
+        { label: t.nav.process, href: localizedPath(locale, "/#process") },
+        { label: f.safety, href: localizedPath(locale, "/#safety") },
+        { label: t.common.getStarted, href: localizedPath(locale, "/get-started") },
       ],
     },
     {
       title: f.account,
       links: [
-        { label: t.common.signIn, href: `/${locale}/sign-in` },
-        { label: f.createAccount, href: `/${locale}/sign-up` },
-        { label: t.common.myAccount, href: `/${locale}/account` },
+        { label: t.common.signIn, href: localizedPath(locale, "/sign-in") },
+        { label: f.createAccount, href: localizedPath(locale, "/sign-up") },
+        { label: t.common.myAccount, href: localizedPath(locale, "/account") },
       ],
     },
     {
@@ -43,17 +45,12 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
           <div>
             <Logo locale={locale} />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">{f.tagline}</p>
-            <div className="mt-6 space-y-2 text-sm text-ink-soft">
-              <a href={`mailto:${f.email}`} className="flex items-center gap-2 hover:text-ink">
+            {SUPPORT_EMAIL && (
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-6 flex items-center gap-2 text-sm text-ink-soft hover:text-ink">
                 <Mail className="size-4" />
-                {f.email}
+                {SUPPORT_EMAIL}
               </a>
-              <a href={`tel:${f.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 hover:text-ink">
-                <Phone className="size-4" />
-                {f.phone}
-              </a>
-              <p className="text-muted">{f.address}</p>
-            </div>
+            )}
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             {columns.map((column) => (

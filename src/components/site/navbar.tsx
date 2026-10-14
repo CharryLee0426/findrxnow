@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { Menu, User, XMark } from "@/components/ui/icons";
+import { localizedPath } from "@/lib/i18n/config";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
-const SECTIONS = ["science", "process", "testimonials"] as const;
+const SECTIONS = ["science", "compare", "process", "safety"] as const;
 
 export function Navbar() {
   const { locale, t } = useI18n();
@@ -63,7 +64,7 @@ export function Navbar() {
           {SECTIONS.map((id) => (
             <li key={id}>
               <Link
-                href={`/${locale}#${id}`}
+                href={localizedPath(locale, `/#${id}`)}
                 className={`relative rounded-full px-4 py-2 text-[14px] font-medium transition-colors ${
                   solid ? "text-ink-soft hover:text-ink" : "text-white/80 hover:text-white"
                 } ${activeSection === id ? (solid ? "text-ink" : "text-white") : ""}`}
@@ -82,14 +83,14 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher tone={tone} />
           <Link
-            href={`/${locale}/get-started`}
+            href={localizedPath(locale, "/get-started")}
             className="inline-flex h-10 items-center rounded-full bg-gradient-to-b from-brand-500 to-brand-600 px-5 text-[12px] font-bold uppercase tracking-[0.08em] text-white shadow-glow transition-transform hover:-translate-y-px"
           >
             {t.common.getStarted}
           </Link>
           {isSignedIn ? (
             <Link
-              href={`/${locale}/account`}
+              href={localizedPath(locale, "/account")}
               className={`inline-flex h-8 items-center gap-2 rounded-full pl-1 pr-3 text-[12px] font-semibold ring-1 transition-colors ${
                 solid ? "text-ink ring-line hover:bg-canvas" : "text-white ring-white/30 hover:bg-white/10"
               }`}
@@ -104,7 +105,7 @@ export function Navbar() {
             </Link>
           ) : (
             <Link
-              href={`/${locale}/sign-in`}
+              href={localizedPath(locale, "/sign-in")}
               className={`inline-flex h-8 items-center rounded-full px-3.5 text-[12px] font-semibold ring-1 transition-colors ${
                 solid ? "text-ink ring-line hover:bg-canvas" : "text-white ring-white/30 hover:bg-white/10"
               }`}
@@ -131,7 +132,7 @@ export function Navbar() {
             {SECTIONS.map((id) => (
               <li key={id}>
                 <Link
-                  href={`/${locale}#${id}`}
+                  href={localizedPath(locale, `/#${id}`)}
                   onClick={() => setMenuOpen(false)}
                   className="block border-b border-line py-4 font-display text-lg font-bold tracking-tight text-ink"
                 >
@@ -142,13 +143,13 @@ export function Navbar() {
           </ul>
           <div className="mt-5 flex flex-col gap-3">
             <Link
-              href={`/${locale}/get-started`}
+              href={localizedPath(locale, "/get-started")}
               className="flex h-12 items-center justify-center rounded-full bg-brand-600 text-sm font-bold uppercase tracking-[0.08em] text-white shadow-glow"
             >
               {t.common.getStarted}
             </Link>
             <Link
-              href={isSignedIn ? `/${locale}/account` : `/${locale}/sign-in`}
+              href={localizedPath(locale, isSignedIn ? "/account" : "/sign-in")}
               className="flex h-11 items-center justify-center rounded-full text-sm font-semibold text-ink ring-1 ring-line"
             >
               {isSignedIn ? t.common.myAccount : t.common.signIn}

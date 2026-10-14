@@ -1,88 +1,68 @@
-import { Check, XMark } from "@/components/ui/icons";
-import { Eyebrow, SectionHeading } from "@/components/ui/section-heading";
+import { ArrowUpRight } from "@/components/ui/icons";
+import { SectionHeading } from "@/components/ui/section-heading";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { ComparisonChart } from "./comparison-chart";
+import { EVIDENCE_LINKS } from "@/lib/site";
 
-const COLUMN_KEYS = ["vigor", "viagra", "cialis", "levitra"] as const;
-
-function BoolMark({ value, highlight, yes, no }: { value: string; highlight: boolean; yes: string; no: string }) {
-  return value === "yes" ? (
-    <span className={`inline-grid size-7 place-items-center rounded-full ${highlight ? "bg-brand-600 text-white" : "bg-emerald-50 text-emerald-600"}`}>
-      <Check className="size-4" strokeWidth={2.6} />
-      <span className="sr-only">{yes}</span>
-    </span>
-  ) : (
-    <span className="inline-grid size-7 place-items-center rounded-full bg-rose-50 text-rose-400">
-      <XMark className="size-3.5" strokeWidth={2.6} />
-      <span className="sr-only">{no}</span>
-    </span>
-  );
-}
-
+/**
+ * Label facts for the approved products next to our own treatment. Each card keeps its own endpoints
+ * (dosing time, response window, food), so nothing is drawn on a shared performance axis.
+ */
 export function Comparison({ t }: { t: Dictionary }) {
   const c = t.comparison;
+  const labelled = [
+    { ...c.viagra, href: EVIDENCE_LINKS.viagraLabel },
+    { ...c.cialis, href: EVIDENCE_LINKS.cialisLabel },
+  ];
+
   return (
     <section id="compare" className="relative overflow-hidden bg-canvas py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow={c.eyebrow} title={c.titleLine1} accent={c.titleAccent} subtitle={c.subtitle} layout="inline" />
 
-        <div className="reveal mt-14 rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-line sm:p-10">
-          <Eyebrow>{c.chart.eyebrow}</Eyebrow>
-          <h3 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-brand-600 sm:text-[32px]">
-            {c.chart.title}
-          </h3>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">{c.chart.body}</p>
-          <ComparisonChart labels={c.chart} />
-        </div>
-
-        <div className="reveal mt-8 overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-line">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left text-[14px]">
-              <caption className="sr-only">{c.table.title}</caption>
-              <thead>
-                <tr>
-                  <th scope="col" className="w-[34%] px-6 pb-5 pt-8 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
-                    {c.table.feature}
-                  </th>
-                  {COLUMN_KEYS.map((key, i) => (
-                    <th
-                      key={key}
-                      scope="col"
-                      className={`px-4 pb-5 pt-8 text-center ${i === 0 ? "relative bg-brand-600 text-white" : "text-ink"}`}
-                    >
-                      {i === 0 && (
-                        <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em]">
-                          {c.table.badge}
-                        </span>
-                      )}
-                      <span className="font-display text-base font-extrabold tracking-tight">{c.chart.series[key]}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {c.table.rows.map((row) => (
-                  <tr key={row.label} className="border-t border-line">
-                    <th scope="row" className="px-6 py-4 font-medium text-ink">
-                      {row.label}
-                    </th>
-                    {row.values.map((value, i) => (
-                      <td
-                        key={COLUMN_KEYS[i]}
-                        className={`px-4 py-4 text-center ${i === 0 ? "bg-brand-50 font-bold text-brand-700" : "text-ink-soft"}`}
-                      >
-                        {row.type === "bool" ? (
-                          <BoolMark value={value} highlight={i === 0} yes={c.table.yes} no={c.table.no} />
-                        ) : (
-                          value
-                        )}
-                      </td>
-                    ))}
-                  </tr>
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          {labelled.map((product) => (
+            <article key={product.name} className="reveal flex flex-col rounded-[2rem] bg-white p-7 shadow-card ring-1 ring-line">
+              <span className="w-fit rounded-full bg-canvas px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted ring-1 ring-line">
+                {c.labelChip}
+              </span>
+              <h3 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.03em] text-ink">{product.name}</h3>
+              <p className="mt-1 text-[13px] font-medium text-muted">{product.generic}</p>
+              <ul className="mt-6 space-y-3.5 border-t border-line pt-6">
+                {product.facts.map((fact) => (
+                  <li key={fact} className="flex gap-3 text-[14px] leading-relaxed text-ink-soft">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500" />
+                    {fact}
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </ul>
+              <a
+                href={product.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-auto inline-flex w-fit items-center gap-1.5 pt-7 text-[13px] font-semibold text-brand-600 underline-offset-4 hover:underline"
+              >
+                {c.sourceLink}
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </article>
+          ))}
+
+          <article className="reveal relative flex flex-col overflow-hidden rounded-[2rem] bg-navy-950 p-7 text-white shadow-card">
+            <div className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[radial-gradient(circle,rgba(255,106,61,0.35),transparent_65%)]" />
+            <span className="relative w-fit rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-heat-300 ring-1 ring-white/15">
+              {c.ours.status}
+            </span>
+            <h3 className="relative mt-5 font-display text-2xl font-extrabold tracking-[-0.03em]">{c.ours.name}</h3>
+            <p className="relative mt-1 text-[13px] font-medium text-white/60">{c.ours.summary}</p>
+            <ul className="relative mt-6 space-y-3.5 border-t border-white/10 pt-6">
+              {c.ours.facts.map((fact) => (
+                <li key={fact} className="flex gap-3 text-[14px] leading-relaxed text-white/80">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-heat-300" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
 
         <p className="mt-6 max-w-4xl text-xs leading-relaxed text-muted">{c.footnote}</p>

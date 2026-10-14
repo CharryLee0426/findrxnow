@@ -5,6 +5,7 @@ import type { UserResource } from "@clerk/nextjs/types";
 import { api } from "@convex/_generated/api";
 import { useConvexAuth, useQuery } from "convex/react";
 import { useI18n } from "@/components/providers/i18n-provider";
+import { localizedPath } from "@/lib/i18n/config";
 import { CURRENT_PROGRESS } from "@/lib/progress";
 import { DashboardView, type DashboardProfile, type SignInProvider } from "./dashboard-view";
 
@@ -46,7 +47,7 @@ export function AccountDashboard() {
       assessmentLoading={!isAuthenticated || assessment === undefined}
       progress={CURRENT_PROGRESS}
       onManageAccount={() => openUserProfile()}
-      onSignOut={() => signOut({ redirectUrl: `/${locale}` })}
+      onSignOut={() => signOut({ redirectUrl: localizedPath(locale) })}
     />
   );
 }
