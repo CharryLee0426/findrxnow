@@ -48,11 +48,22 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    // Track every observed section currently under the detection band and show the last one in page order.
+    // Deriving the state from the whole set (rather than single enter/leave events) keeps the indicator right
+    // when the band straddles two sections and the scroll direction reverses; over the unobserved stat tiles the
+    // set is empty, so no link is marked.
+    const inBand = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActiveSection(LINKED_IDS.has(entry.target.id) ? entry.target.id : null);
+          if (entry.isIntersecting) inBand.add(entry.target.id);
+          else inBand.delete(entry.target.id);
         }
+        const current = [...document.querySelectorAll<HTMLElement>("main section[id]")]
+          .map((el) => el.id)
+          .filter((id) => inBand.has(id))
+          .at(-1);
+        setActiveSection(current && LINKED_IDS.has(current) ? current : null);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -64,7 +75,8 @@ export function Navbar() {
   }, []);
 
   // While the mobile panel is open: Escape closes it (focus back on the toggle), the page behind does not
-  // scroll, and widening the window to the desktop layout closes it.
+  // scroll and is inert (Tab can't reach content hidden under the panel), and widening the window to the
+  // desktop layout closes it.
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -79,10 +91,19 @@ export function Navbar() {
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
+    const behind = [document.getElementById("main"), document.querySelector<HTMLElement>(".theme-quint > footer")].filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    behind.forEach((el) => {
+      el.inert = true;
+    });
     window.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onBreakpoint);
     return () => {
       root.style.overflow = previousOverflow;
+      behind.forEach((el) => {
+        el.inert = false;
+      });
       window.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onBreakpoint);
     };
@@ -122,7 +143,6 @@ export function Navbar() {
           <QuintWordmark
             locale={locale}
             by={t.nav.wordmarkBy}
-            label={t.nav.homeLabel}
             onClick={closeMenu}
             className="justify-self-start"
           />
@@ -136,7 +156,7 @@ export function Navbar() {
                     <Link
                       href={localizedPath(locale, `/#${id}`)}
                       aria-current={active ? "location" : undefined}
-                      className={`relative isolate inline-flex h-11 items-center whitespace-nowrap rounded-pill px-4 text-[16px] font-medium transition-colors duration-200 ${
+                      className={`relative isolate inline-flex h-11 items-center whitespace-nowrap rounded-pill px-3 text-[16px] font-medium transition-colors duration-200 xl:px-4 ${
                         active ? "text-text-1" : "text-text-2 hover:text-text-1"
                       }`}
                     >
@@ -172,13 +192,13 @@ export function Navbar() {
               {accountIcon}
               <span className="hidden xl:inline">{accountLabel}</span>
             </Link>
-            <Link href={startHref} className="btn-primary hidden min-h-11 px-4 min-[375px]:inline-flex lg:px-6">
+            <Link href={startHref} className="btn-primary hidden min-h-11 px-4 min-[375px]:inline-flex lg:min-h-[52px] lg:px-6">
               {t.nav.start}
             </Link>
             <button
               ref={toggleRef}
               type="button"
-              className="-mr-1.5 grid size-11 shrink-0 place-items-center rounded-pill text-text-1 transition-colors hover:bg-white/[0.06] lg:hidden"
+              className="quint-menu-toggle -mr-1.5 grid size-11 shrink-0 place-items-center rounded-pill text-text-1 transition-colors hover:bg-white/[0.06] lg:hidden"
               aria-expanded={menuOpen}
               aria-controls={menuId}
               aria-label={menuOpen ? t.common.closeMenu : t.common.openMenu}

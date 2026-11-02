@@ -28,6 +28,7 @@
   --color-quint-300: var(--brand-300);
   --color-accent-cyan: var(--accent-cyan);
   --color-success: var(--success);
+  --color-warning: var(--warning);
   --shadow-quint-glow: var(--glow);
   --radius-pill: var(--radius-pill);
 }
@@ -38,40 +39,40 @@
  * `text-body-lg`, `text-body`, `text-eyebrow`, `text-button`.
  */
 @theme {
-  --text-display: clamp(44px, calc(44px + (100vw - 390px) * 0.03146), 72px);
+  --text-display: clamp(44px, calc(44px + (100vw - 390px) * 28 / 890), 72px);
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
   --text-display--font-weight: 650;
 
-  --text-h2: clamp(34px, calc(34px + (100vw - 390px) * 0.02022), 52px);
+  --text-h2: clamp(34px, calc(34px + (100vw - 390px) * 18 / 890), 52px);
   --text-h2--line-height: 1.08;
   --text-h2--letter-spacing: -0.03em;
   --text-h2--font-weight: 600;
 
-  --text-h3: clamp(22px, calc(22px + (100vw - 390px) * 0.00674), 28px);
+  --text-h3: clamp(22px, calc(22px + (100vw - 390px) * 6 / 890), 28px);
   --text-h3--line-height: 1.2;
   --text-h3--letter-spacing: -0.01em;
   --text-h3--font-weight: 600;
 
-  --text-stat: clamp(56px, calc(56px + (100vw - 390px) * 0.04494), 96px);
+  --text-stat: clamp(56px, calc(56px + (100vw - 390px) * 40 / 890), 96px);
   --text-stat--line-height: 0.95;
   --text-stat--letter-spacing: -0.04em;
   --text-stat--font-weight: 700;
 
-  --text-body-lg: clamp(18px, calc(18px + (100vw - 390px) * 0.00225), 20px);
+  --text-body-lg: clamp(18px, calc(18px + (100vw - 390px) * 2 / 890), 20px);
   --text-body-lg--line-height: 1.55;
   --text-body-lg--letter-spacing: 0;
 
-  --text-body: clamp(17px, calc(17px + (100vw - 390px) * 0.00112), 18px);
+  --text-body: clamp(17px, calc(17px + (100vw - 390px) * 1 / 890), 18px);
   --text-body--line-height: 1.6;
   --text-body--letter-spacing: 0;
 
-  --text-eyebrow: clamp(12px, calc(12px + (100vw - 390px) * 0.00112), 13px);
+  --text-eyebrow: clamp(12px, calc(12px + (100vw - 390px) * 1 / 890), 13px);
   --text-eyebrow--line-height: 1;
   --text-eyebrow--letter-spacing: 0.14em;
   --text-eyebrow--font-weight: 500;
 
-  --text-button: clamp(16px, calc(16px + (100vw - 390px) * 0.00112), 17px);
+  --text-button: clamp(16px, calc(16px + (100vw - 390px) * 1 / 890), 17px);
   --text-button--line-height: 1;
   --text-button--letter-spacing: 0;
   --text-button--font-weight: 600;
@@ -203,9 +204,6 @@
     outline-offset: 2px;
   }
 
-  section[id] {
-    scroll-margin-top: 84px;
-  }
 
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -291,6 +289,14 @@
   --container: 1200px;
   --gutter: 20px;
 
+  /* Spec §2 has no warning colour; the nitrates card needs one (amber, 11:1 on --bg-0). */
+  --warning: #ffb36b;
+
+  /* Re-declared here because next/font defines --font-geist(-mono) on this element, not on :root. */
+  --font-quint: var(--font-geist), var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-quint-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
   color-scheme: dark;
   min-height: 100svh;
   background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
@@ -302,10 +308,18 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Overscroll and the area under the fixed nav match the page instead of flashing white. */
-html:has(.theme-quint),
-body:has(.theme-quint) {
+/*
+ * Overscroll and the area under the fixed nav match the page instead of flashing white, and anchor jumps and
+ * focus scrolling stop below the fixed 64/72 px nav. With cacheComponents, Next keeps a visited landing page
+ * mounted but hidden (inline `display: none !important`) after client navigation, so the selector skips a
+ * hidden copy — otherwise the light routes would inherit the dark background.
+ */
+html:has(.theme-quint:not([style*="display: none"])),
+body:has(.theme-quint:not([style*="display: none"])) {
   background: #05070d;
+}
+html:has(.theme-quint:not([style*="display: none"])) {
+  scroll-padding-top: 84px;
 }
 
 .theme-quint ::selection {
@@ -400,10 +414,13 @@ body:has(.theme-quint) {
       border-color 200ms ease-out,
       background-color 200ms ease-out;
   }
+  /*
+   * Spec gradient kept exactly. The label is --bg-0 rather than white: white on #2B7FFF→#5AA6FF is only
+   * 3.8–2.5:1 (WCAG AA needs 4.5:1 at 16–17 px), the dark label is 5.4–8.0:1. Same treatment as the NEW badge.
+   */
   .btn-primary {
     background: linear-gradient(90deg, #2b7fff, #5aa6ff);
-    color: #ffffff;
-    text-shadow: 0 1px 1px rgba(5, 7, 13, 0.25);
+    color: var(--bg-0);
   }
   .btn-primary:hover {
     transform: scale(1.02);

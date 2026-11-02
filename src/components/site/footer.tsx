@@ -64,7 +64,7 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
 
         <div className="mt-14 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <QuintWordmark locale={locale} by={t.nav.wordmarkBy} label={t.nav.homeLabel} size="lg" />
+            <QuintWordmark locale={locale} by={t.nav.wordmarkBy} size="lg" />
             <p className="mt-5 max-w-xs text-body text-text-2">{f.tagline}</p>
             {SUPPORT_EMAIL && (
               <a

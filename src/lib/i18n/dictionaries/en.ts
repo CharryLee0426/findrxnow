@@ -32,14 +32,13 @@ const en = {
     safety: "Safety",
     start: "Start assessment",
     wordmarkBy: "by FindRxNow",
-    homeLabel: "QUINT by FindRxNow — home",
   },
   hero: {
     eyebrow: "PRESCRIPTION ED TREATMENT · 100% ONLINE",
     title: "Five actives. One tablet.",
     subheadline: "Works fast.",
     subheadlineAccent: "Lasts long.",
-    lead: "QUINT combines sildenafil, tadalafil, apomorphine, oxytocin and dapoxetine in one sublingual tablet — prescribed by a licensed provider after a 7-question online assessment, compounded in the USA, delivered in 7 days.",
+    lead: "QUINT combines sildenafil, tadalafil, apomorphine, oxytocin and dapoxetine in one sublingual tablet — prescribed by a licensed provider after a 7-question online assessment, compounded in the USA, delivered in 7\u00a0days.",
     primaryCta: "Start the 7-question assessment",
     secondaryCta: "How QUINT works",
     trust: ["LICENSED PROVIDERS", "COMPOUNDED IN THE USA", "DISCREET 7-DAY DELIVERY"],
@@ -59,7 +58,7 @@ const en = {
   howItWorks: {
     title: "How it works",
     steps: [
-      { title: "Answer 7 questions", body: "Two minutes, no appointment, no awkward conversation." },
+      { title: "Answer 7\u00a0questions", body: "Two minutes, no appointment, no awkward conversation." },
       {
         title: "Get your result instantly",
         body: "See whether QUINT is likely right for you before anyone reviews your file.",
@@ -69,7 +68,7 @@ const en = {
         body: "A licensed provider reviews your profile and writes the prescription if appropriate, usually within 24 hours.",
       },
       {
-        title: "Delivered in 7 days",
+        title: "Delivered in 7\u00a0days",
         body: "Compounded by a licensed US pharmacy and shipped in plain packaging to your door.",
       },
     ],
@@ -141,12 +140,12 @@ const en = {
   },
   delivery: {
     eyebrow: "DISCREET DELIVERY",
-    title: "At your door in 7 days.",
+    title: "At your door in 7\u00a0days.",
     lead: "Approved today, compounded this week, in your hands by day 7. Plain box, no pharmacy label on the outside.",
     packageAlt: "QUINT delivery box in plain packaging",
     timelineLabel: "Delivery timeline",
     steps: [
-      { day: "DAY 0", title: "Assessment", body: "7 questions, instant result." },
+      { day: "DAY 0", title: "Assessment", body: "7\u00a0questions, instant result." },
       { day: "DAY 1", title: "Provider review", body: "A licensed provider reviews and prescribes if appropriate." },
       {
         day: "DAY 2–5",

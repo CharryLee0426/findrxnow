@@ -85,10 +85,10 @@ export function QuintSection({ t, locale }: { t: Dictionary; locale: Locale }) {
         <ButtonLink
           variant="primary"
           href={localizedPath(locale, "/get-started")}
-          className="w-full flex-none py-3 text-center whitespace-normal sm:w-auto sm:self-start sm:whitespace-nowrap lg:self-center"
+          className="w-full flex-none px-6 py-3 text-center text-balance whitespace-normal sm:w-auto sm:self-start sm:px-7 sm:whitespace-nowrap lg:self-center"
         >
           {q.cta}
-          <ArrowRight className="size-5 flex-none" />
+          <ArrowRight className="hidden size-5 flex-none sm:block" />
         </ButtonLink>
       </Reveal>
     </Section>

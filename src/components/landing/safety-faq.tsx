@@ -62,7 +62,7 @@ function SafetyInfo({ t }: { t: Dictionary }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-[16px] leading-snug font-medium text-quint-300 underline decoration-quint-300/30 underline-offset-[5px] transition-colors duration-200 hover:text-text-1 hover:decoration-quint-300"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-body font-medium text-quint-300 underline decoration-quint-300/30 underline-offset-[5px] transition-colors duration-200 hover:text-text-1 hover:decoration-quint-300"
               >
                 {label}
                 <ExternalLink className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -82,7 +82,7 @@ function SafetyInfo({ t }: { t: Dictionary }) {
                 key={item.title}
                 className={`glass-card relative flex flex-col p-6 sm:p-7 ${
                   warning
-                    ? "border-heat-300/35 bg-[linear-gradient(160deg,rgb(255_179_107/0.10),rgb(255_179_107/0.03)_55%,rgb(255_255_255/0.02))] hover:shadow-[0_0_80px_rgb(255_179_107/0.14)]"
+                    ? "border-warning/35 bg-[linear-gradient(160deg,rgb(255_179_107/0.10),rgb(255_179_107/0.03)_55%,rgb(255_255_255/0.02))] hover:shadow-[0_0_80px_rgb(255_179_107/0.14)]"
                     : ""
                 }`}
               >
@@ -90,13 +90,13 @@ function SafetyInfo({ t }: { t: Dictionary }) {
                   aria-hidden="true"
                   className={`grid size-11 place-items-center rounded-md border ${
                     warning
-                      ? "border-heat-300/40 bg-heat-300/10 text-heat-300"
+                      ? "border-warning/40 bg-warning/10 text-warning"
                       : "border-hairline bg-white/[0.03] text-quint-300"
                   }`}
                 >
                   <Icon className="size-[22px]" />
                 </span>
-                <h3 className={`mt-5 text-h3 text-balance ${warning ? "text-heat-300" : "text-text-1"}`}>
+                <h3 className={`mt-5 text-h3 text-balance ${warning ? "text-warning" : "text-text-1"}`}>
                   {item.title}
                 </h3>
                 <p className="mt-3 text-body text-text-2">{item.body}</p>

@@ -10,6 +10,7 @@ import {
   createDissolveEngine,
   type DissolveEngine,
 } from "./dissolving-tablet/engine";
+import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 /*
  * Hero visual (spec §5): the QUINT tablet fizzing upward into a plume of blue bubbles on a 2-D canvas.
@@ -42,18 +43,9 @@ const DEFAULT_FALLBACK = "/brand/quint-dissolve-static.png";
 const FALLBACK_W = 1120;
 const FALLBACK_H = 1280;
 const MOBILE_QUERY = "(max-width: 767px)";
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 const DESKTOP_PARTICLES = 1800;
 const MOBILE_PARTICLES = 700;
 
-/* prefers-reduced-motion as an external store: null on the server / during hydration ("unknown"). */
-function subscribeReduced(onChange: () => void) {
-  const mq = window.matchMedia(REDUCED_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-const getReduced = () => window.matchMedia(REDUCED_QUERY).matches;
-const getReducedServer = () => null;
 
 let canvasSupport: boolean | undefined;
 function supports2D(): boolean {
@@ -87,7 +79,7 @@ export function DissolvingTablet({
   const engineRef = useRef<DissolveEngine | null>(null);
   const pausedRef = useRef(paused);
 
-  const reduced = useSyncExternalStore(subscribeReduced, getReduced, getReducedServer);
+  const reduced = usePrefersReducedMotion();
   const canvasOk = useSyncExternalStore(noopSubscribe, supports2D, getSupportServer);
   const [imageFailed, setImageFailed] = useState(false);
   // Which mode's canvas has drawn its first frame (drives the crossfade).
@@ -182,7 +174,7 @@ export function DissolvingTablet({
         height={FALLBACK_H}
         sizes={sizes}
         loading="eager"
-        fetchPriority="high"
+        quality={60}
         draggable={false}
         onError={() => setImageFailed(true)}
         className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-700 ease-out"

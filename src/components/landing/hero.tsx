@@ -47,10 +47,11 @@ export function Hero({ t, locale }: { t: Dictionary; locale: Locale }) {
       />
 
       <div className="q-container grid gap-y-6 pb-6 pt-[104px] lg:grid-cols-12 lg:items-center lg:gap-x-8 lg:pb-[104px] lg:pt-[112px]">
-        <div className="lg:col-span-7">
+        {/* z-10 keeps the text column (and its safety link) above the tablet where the two overlap at md. */}
+        <div className="relative z-10 lg:col-span-7">
           <hgroup>
-            <Eyebrow className="animate-fade-up items-start text-balance leading-[1.5] before:mt-[0.5em]">{h.eyebrow}</Eyebrow>
-            <h1 id="hero-title" className="mt-5 animate-fade-up text-balance text-display text-text-1 lg:mt-6">
+            <Eyebrow className="items-start text-balance leading-[1.5] before:mt-[0.5em]">{h.eyebrow}</Eyebrow>
+            <h1 id="hero-title" className="mt-5 text-balance text-display text-text-1 lg:mt-6">
               {h.title}
             </h1>
             <p className="mt-3 animate-fade-up text-balance text-h2 text-text-1 lg:mt-4" style={delay(80)}>
@@ -68,7 +69,7 @@ export function Hero({ t, locale }: { t: Dictionary; locale: Locale }) {
           >
             <ButtonLink
               href={localizedPath(locale, "/get-started")}
-              className="w-full whitespace-normal px-6 py-3 text-center sm:w-auto sm:px-7"
+              className="w-full whitespace-normal text-balance px-6 py-3 text-center sm:w-auto sm:px-7"
             >
               {h.primaryCta}
               <ArrowRight className="hidden size-[18px] shrink-0 sm:block" />
@@ -102,26 +103,38 @@ export function Hero({ t, locale }: { t: Dictionary; locale: Locale }) {
               </ul>
             </div>
 
-            {/* Existing safety disclosure: stays visible in the hero. */}
-            <p className="mt-5 text-fine text-text-2">
-              <ShieldCheck className="-mt-0.5 mr-1.5 inline-block size-[18px] align-middle text-quint-300" />
-              {h.rxOnly}
-              <span aria-hidden="true">&nbsp;·</span> {h.nitrates}
-              <span aria-hidden="true">&nbsp;·</span>{" "}
-              {/* Inline padding widens the touch target to 44 px without changing the line height. */}
-              <a
-                href="#safety"
-                className="whitespace-nowrap rounded-sm py-3 font-medium text-text-1 underline decoration-[rgba(143,208,255,0.45)] underline-offset-4 transition-colors hover:text-quint-300 hover:decoration-quint-300"
-              >
-                {h.safetyLink}
-                <ChevronDown className="ml-1 inline-block size-4 align-[-0.15em]" />
-              </a>
+            {/*
+             * Existing safety disclosure: stays visible in the hero. Each clause is unbreakable and carries its own
+             * leading dot, so a wrap always falls between clauses and the dot travels with the clause it introduces.
+             */}
+            <p className="mt-5 text-body text-text-2">
+              <span className="whitespace-nowrap">
+                <ShieldCheck className="-mt-0.5 mr-1.5 inline-block size-[18px] align-middle text-quint-300" />
+                {h.rxOnly}
+              </span>
+              <span className="sr-only">. </span>{" "}
+              <span className="whitespace-nowrap">
+                <span aria-hidden="true">·&nbsp;</span>
+                {h.nitrates}
+              </span>
+              <span className="sr-only">. </span>{" "}
+              <span className="whitespace-nowrap">
+                <span aria-hidden="true">·&nbsp;</span>
+                {/* Vertical padding widens the touch target to 44 px without changing the line height. */}
+                <a
+                  href="#safety"
+                  className="rounded-sm py-3 font-medium text-text-1 underline decoration-[rgba(143,208,255,0.45)] underline-offset-4 transition-colors hover:text-quint-300 hover:decoration-quint-300"
+                >
+                  {h.safetyLink}
+                  <ChevronDown className="ml-1 inline-block size-4 align-[-0.15em]" />
+                </a>
+              </span>
             </p>
           </div>
         </div>
 
         <div
-          className="relative -mx-[var(--gutter)] flex animate-fade-up justify-center sm:mx-0 md:-mt-16 lg:col-span-5 lg:mt-0"
+          className="pointer-events-none relative -mx-[var(--gutter)] flex animate-fade-up justify-center sm:mx-0 md:-mt-16 lg:col-span-5 lg:mt-0"
           style={delay(200)}
         >
           {/* Shrink-wraps the canvas and feathers its edges so its glow never ends on a hard rectangle. */}

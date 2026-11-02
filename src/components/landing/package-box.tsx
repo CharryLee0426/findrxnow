@@ -6,10 +6,10 @@ import {
   type MotionValue,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "framer-motion";
 import { type ReactNode, useEffect, useId, useRef } from "react";
+import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 /*
  * Spec §5 PackageBox: the 7-day delivery illustration — a layered inline SVG drawn in true isometric projection
@@ -176,7 +176,7 @@ export function PackageBox({ alt, className = "" }: PackageBoxProps) {
   const id = (name: string) => `pb${uid}-${name}`;
   const url = (name: string) => `url(#${id(name)})`;
 
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion() === true;
   const inView = useInView(ref, { once: true, amount: 0.45 });
 
   const lid = useMotionValue(0); // degrees open
@@ -193,6 +193,7 @@ export function PackageBox({ alt, className = "" }: PackageBoxProps) {
       inner.set(0);
       card.set(0);
       glow.set(1);
+      ring.set(1); // finished state of the one-off pulse (fully transparent)
       return;
     }
     if (!inView) return;

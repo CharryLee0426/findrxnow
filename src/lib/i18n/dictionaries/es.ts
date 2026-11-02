@@ -34,17 +34,16 @@ const es: Dictionary = {
     safety: "Seguridad",
     start: "Comenzar evaluación",
     wordmarkBy: "de FindRxNow",
-    homeLabel: "QUINT de FindRxNow — inicio",
   },
   hero: {
     eyebrow: "TRATAMIENTO CON RECETA PARA LA DE · 100\u00a0% EN LÍNEA",
     title: "Cinco activos. Una tableta.",
     subheadline: "Actúa rápido.",
     subheadlineAccent: "Dura mucho.",
-    lead: "QUINT combina sildenafil, tadalafilo, apomorfina, oxitocina y dapoxetina en una sola tableta sublingual: un profesional médico con licencia te la receta después de una evaluación en línea de 7 preguntas, se prepara como medicamento compuesto en EE. UU. y te llega en 7 días.",
+    lead: "QUINT combina sildenafil, tadalafilo, apomorfina, oxitocina y dapoxetina en una sola tableta sublingual: un profesional médico con licencia te la receta después de una evaluación en línea de 7\u00a0preguntas, se prepara como medicamento compuesto en EE.\u00a0UU. y te llega en 7\u00a0días.",
     primaryCta: "Comenzar la evaluación de 7 preguntas",
     secondaryCta: "Cómo funciona QUINT",
-    trust: ["PROFESIONALES CON LICENCIA", "PREPARADO EN EE. UU.", "ENTREGA DISCRETA EN 7 DÍAS"],
+    trust: ["PROFESIONALES CON LICENCIA", "MEDICAMENTO COMPUESTO EN EE.\u00a0UU.", "ENTREGA DISCRETA EN 7 DÍAS"],
     trustLabel: "Por qué QUINT",
     rxOnly: "Requiere receta médica",
     nitrates: "No se debe usar con nitratos",
@@ -61,18 +60,18 @@ const es: Dictionary = {
   howItWorks: {
     title: "Cómo funciona",
     steps: [
-      { title: "Responde 7 preguntas", body: "Dos minutos, sin cita y sin conversaciones incómodas." },
+      { title: "Responde 7\u00a0preguntas", body: "Dos minutos, sin cita y sin conversaciones incómodas." },
       {
         title: "Recibe tu resultado al instante",
         body: "Descubre si es probable que QUINT sea adecuado para ti antes de que alguien revise tu expediente.",
       },
       {
         title: "Revisión médica",
-        body: "Un profesional médico con licencia revisa tu perfil y emite la receta si es apropiado, por lo general en menos de 24 horas.",
+        body: "Un profesional médico con licencia revisa tu perfil y emite la receta si es apropiado, por lo general en un plazo de 24 horas.",
       },
       {
-        title: "Entrega en 7 días",
-        body: "Una farmacia con licencia en EE. UU. lo prepara como medicamento compuesto y te lo envía a tu puerta en un empaque discreto.",
+        title: "Entrega en 7\u00a0días",
+        body: "Una farmacia con licencia en EE.\u00a0UU. lo prepara como medicamento compuesto y te lo envía a tu puerta en un empaque discreto.",
       },
     ],
   },
@@ -143,12 +142,12 @@ const es: Dictionary = {
   },
   delivery: {
     eyebrow: "ENTREGA DISCRETA",
-    title: "En tu puerta en 7 días.",
-    lead: "Aprobado hoy, preparado esta semana, en tus manos el día 7. Caja sin marcas, sin etiqueta de farmacia por fuera.",
+    title: "En tu puerta en 7\u00a0días.",
+    lead: "Aprobado hoy, preparado esta semana, en tus manos para el día 7. Caja sin marcas, sin etiqueta de farmacia por fuera.",
     packageAlt: "Caja de entrega de QUINT en empaque discreto",
     timelineLabel: "Cronología de la entrega",
     steps: [
-      { day: "DÍA 0", title: "Evaluación", body: "7 preguntas, resultado inmediato." },
+      { day: "DÍA 0", title: "Evaluación", body: "7\u00a0preguntas, resultado inmediato." },
       {
         day: "DÍA 1",
         title: "Revisión médica",
@@ -157,7 +156,7 @@ const es: Dictionary = {
       {
         day: "DÍA 2–5",
         title: "Preparado y enviado",
-        body: "Una farmacia con licencia en EE. UU. lo prepara a la medida como medicamento compuesto y lo envía con seguimiento.",
+        body: "Una farmacia con licencia en EE.\u00a0UU. lo prepara a la medida como medicamento compuesto y lo envía con seguimiento.",
       },
       { day: "DÍA 7", title: "Entregado", body: "Empaque discreto. Nada en el exterior indica lo que hay dentro." },
     ],
@@ -170,7 +169,7 @@ const es: Dictionary = {
       {
         question: "¿Qué contiene QUINT?",
         answer:
-          "QUINT es una tableta sublingual compuesta que contiene sildenafil, tadalafilo, apomorfina, oxitocina y dapoxetina. Las concentraciones las define el profesional médico que te la receta.",
+          "QUINT es una tableta sublingual, preparada como medicamento compuesto, que contiene sildenafil, tadalafilo, apomorfina, oxitocina y dapoxetina. Las concentraciones las define el profesional médico que te la receta.",
       },
       {
         question: "¿Para quién es la dapoxetina?",

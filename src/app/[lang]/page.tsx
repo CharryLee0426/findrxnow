@@ -44,7 +44,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <div className={`theme-quint ${landingFontVariables}`}>
       <noscript>
-        <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        {/* Without JS: reveals stay visible, and the mobile menu toggle (which needs JS) is not shown as a dead control. */}
+        <style>{"[data-reveal]{opacity:1!important;transform:none!important}.quint-menu-toggle{display:none!important}"}</style>
       </noscript>
       <Navbar />
       <main id="main">

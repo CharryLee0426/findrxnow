@@ -1,7 +1,8 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef, type ReactNode } from "react";
+import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 /*
  * Spec §5 StatTile: glass card, 32 px padding, numeral at the stat scale, label at H3 size in --text-2, sub at body
@@ -44,14 +45,19 @@ export function StatTile({ value, label, sub, countUp = false, icon, className =
 
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, VIEWPORT);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion() === true;
 
   const count = useMotionValue(target);
   const shown = useTransform(count, (v) => v.toFixed(decimals));
   const counts = countUp && numeric;
 
   useEffect(() => {
-    if (!inView || !counts || reduceMotion) return;
+    if (reduceMotion) {
+      // Reduced motion (also when switched on mid-count): show the final value, no animation.
+      count.set(target);
+      return;
+    }
+    if (!inView || !counts) return;
     count.set(0);
     const controls = animate(count, target, { duration: 1.2, ease: COUNT_EASE });
     return () => controls.stop();

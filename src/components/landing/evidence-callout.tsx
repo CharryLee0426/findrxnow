@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/landing/count-up";
 import { ExternalLink } from "@/components/landing/icons";
 
 /*
@@ -5,9 +6,9 @@ import { ExternalLink } from "@/components/landing/icons";
  * --bg-2 surface with a blue left rule; title, three stats (row on desktop, stacked below), then — under a 1 px
  * rule — the study fine print, the PubMed citation and the always-visible qualifier line.
  *
- * Claims rule (§7): every stat prints exactly as the dictionary has it. The numeral is only split into styled
- * spans (leading number large, the rest smaller); the text content stays the same contiguous string and never
- * wraps mid-value.
+ * Claims rule (§7): every stat prints exactly as the dictionary has it. Screen readers get the whole value as one
+ * string; the visual numeral is split into styled spans (leading number large and counting up on entry, the rest
+ * smaller) that settle on the same contiguous text and never wrap mid-value.
  */
 
 export type EvidenceCalloutProps = {
@@ -86,12 +87,15 @@ export function EvidenceCallout({
               }`}
             >
               <p className="text-stat flex-none font-quint whitespace-nowrap text-text-1 tabular-nums md:min-w-[17rem] lg:min-w-0">
-                <span className="bg-[linear-gradient(180deg,#ffffff_0%,var(--brand-300)_100%)] bg-clip-text text-transparent">
-                  {numeral}
+                <span className="sr-only">{stat.value}</span>
+                <span aria-hidden="true">
+                  <CountUp
+                    value={numeral}
+                    suffix={rest || undefined}
+                    className="bg-[linear-gradient(180deg,#ffffff_0%,var(--brand-300)_100%)] bg-clip-text text-transparent"
+                    suffixClassName="text-[0.34em] font-semibold tracking-[-0.01em] text-quint-300"
+                  />
                 </span>
-                {rest ? (
-                  <span className="text-[0.34em] font-semibold tracking-[-0.01em] text-quint-300">{rest}</span>
-                ) : null}
               </p>
               <p className="text-body max-w-[34ch] text-text-2">
                 <KeepUnits text={stat.label} />
