@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { lang as langParam } from "next/root-params";
+import { DeliverySection } from "@/components/landing/delivery-section";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { Hero } from "@/components/landing/hero";
 import { HowItWorks } from "@/components/landing/how-it-works";
@@ -51,6 +52,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <StatTiles t={t} />
         <HowItWorks t={t} />
         <QuintSection t={t} locale={lang} />
+        <DeliverySection t={t} />
         <SafetyFaq t={t} />
       </main>
       <Footer t={t} locale={lang} />
