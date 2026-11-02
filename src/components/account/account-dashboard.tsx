@@ -4,6 +4,7 @@ import { useClerk, useUser } from "@clerk/nextjs";
 import type { UserResource } from "@clerk/nextjs/types";
 import { api } from "@convex/_generated/api";
 import { useConvexAuth, useQuery } from "convex/react";
+import type { ReactNode } from "react";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { localizedPath } from "@/lib/i18n/config";
 import { CURRENT_PROGRESS } from "@/lib/progress";
@@ -20,7 +21,8 @@ function signInProviders(user: UserResource): SignInProvider[] {
   return [...providers];
 }
 
-export function AccountDashboard() {
+/** `plan` is the server-rendered plan card, passed through to the dashboard grid. */
+export function AccountDashboard({ plan }: { plan?: ReactNode }) {
   const { locale } = useI18n();
   const { user, isLoaded } = useUser();
   const { openUserProfile, signOut } = useClerk();
@@ -48,6 +50,7 @@ export function AccountDashboard() {
       progress={CURRENT_PROGRESS}
       onManageAccount={() => openUserProfile()}
       onSignOut={() => signOut({ redirectUrl: localizedPath(locale) })}
+      plan={plan}
     />
   );
 }

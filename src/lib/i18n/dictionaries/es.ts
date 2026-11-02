@@ -410,6 +410,48 @@ const es: Dictionary = {
     helpEmail: "¿Preguntas sobre tu evaluación? Escríbenos:",
     providers: { email: "Correo", google: "Google", apple: "Apple", facebook: "Facebook", x: "X" },
   },
+  billing: {
+    title: "Tu plan de QUINT",
+    perMonth: "{price} al mes",
+    includes: [
+      "Un profesional médico con licencia revisa tu evaluación",
+      "QUINT preparado como medicamento compuesto por una farmacia con licencia en EE.\u00a0UU.",
+      "Entrega discreta en 7\u00a0días y luego cada mes",
+      "Cancela cuando quieras desde tu página de facturación",
+    ],
+    chargeNote:
+      "Se te cobra al completar el pago. Si un profesional médico con licencia determina que QUINT no es adecuado para ti, se te reembolsa el cargo.",
+    cta: "Comenzar con QUINT",
+    pending: "Abriendo el pago seguro…",
+    secure: "Pago seguro con Stripe",
+    testMode: "Modo de prueba: paga con la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC.",
+    status: {
+      active: "Activo",
+      attention: "El pago requiere atención",
+      pendingPayment: "Pago pendiente",
+    },
+    renews: "Se renueva el {date}",
+    ends: "Termina el {date}",
+    manage: "Administrar facturación",
+    managePending: "Abriendo la facturación…",
+    notices: {
+      success: "Ya tienes tu plan. A continuación, un profesional médico con licencia revisará tu evaluación.",
+      successReview:
+        "Ya tienes tu plan. Tus respuestas cambiaron después de iniciar el pago, así que un profesional médico con licencia las revisará antes de recetar cualquier cosa.",
+      cancelled: "Cancelaste el pago. No se te cobró nada.",
+      already: "Ya tienes un plan de QUINT. Adminístralo abajo.",
+      ineligible: "Tu evaluación más reciente debe cumplir los requisitos antes de que puedas comenzar un plan.",
+      unavailable: "El pago en línea no está disponible en este momento. Inténtalo más tarde.",
+    },
+    ineligible: {
+      "no-assessment": "Primero responde la evaluación de 7\u00a0preguntas para saber si QUINT podría ser adecuado para ti.",
+      "not-needed": "Tu evaluación más reciente no indica que necesites tratamiento, así que no hay un plan que comenzar.",
+      "needs-review":
+        "Algunas de tus respuestas requieren la revisión de un profesional médico con licencia antes de que puedas comenzar un plan. Primero las revisará un profesional.",
+    },
+    notConfigured: "El pago en línea todavía no está configurado en esta implementación.",
+    loadError: "No pudimos cargar tu plan en este momento. Actualiza la página en un momento.",
+  },
   internal: {
     banner: "Consola interna de pruebas: los clientes no la ven",
     title: "Consola de QA de FindRxNow",

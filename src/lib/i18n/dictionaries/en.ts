@@ -397,6 +397,48 @@ const en = {
     helpEmail: "Questions about your assessment? Email us:",
     providers: { email: "Email", google: "Google", apple: "Apple", facebook: "Facebook", x: "X" },
   },
+  billing: {
+    title: "Your QUINT plan",
+    perMonth: "{price} / month",
+    includes: [
+      "A licensed provider reviews your assessment",
+      "QUINT compounded by a licensed US pharmacy",
+      "Discreet delivery in 7\u00a0days, then every month",
+      "Cancel anytime from your billing page",
+    ],
+    chargeNote:
+      "You're charged when you check out. If a licensed provider decides QUINT isn't right for you, the charge is refunded.",
+    cta: "Start QUINT",
+    pending: "Opening secure checkout…",
+    secure: "Secure checkout by Stripe",
+    testMode: "Test mode: pay with card 4242 4242 4242 4242, any future date and any CVC.",
+    status: {
+      active: "Active",
+      attention: "Payment needs attention",
+      pendingPayment: "Payment pending",
+    },
+    renews: "Renews on {date}",
+    ends: "Ends on {date}",
+    manage: "Manage billing",
+    managePending: "Opening billing…",
+    notices: {
+      success: "You're subscribed. A licensed provider will review your assessment next.",
+      successReview:
+        "You're subscribed. Your answers changed after checkout started, so a licensed provider will review them before anything is prescribed.",
+      cancelled: "Checkout was cancelled. You haven't been charged.",
+      already: "You already have a QUINT plan. Manage it below.",
+      ineligible: "Your latest assessment needs to qualify before you can start a plan.",
+      unavailable: "Online payment isn't available right now. Please try again later.",
+    },
+    ineligible: {
+      "no-assessment": "Take the 7-question assessment first to see whether QUINT may be right for you.",
+      "not-needed": "Your latest assessment doesn't suggest treatment, so there's no plan to start.",
+      "needs-review":
+        "Some of your answers need a licensed provider's review before you can start a plan. A provider will look at them first.",
+    },
+    notConfigured: "Online payment isn't set up on this deployment yet.",
+    loadError: "We couldn't load your plan right now. Please refresh in a moment.",
+  },
   internal: {
     banner: "Internal test console — not visible to customers",
     title: "FindRxNow QA console",

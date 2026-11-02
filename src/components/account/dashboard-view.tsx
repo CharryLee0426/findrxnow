@@ -62,6 +62,7 @@ export function DashboardView({
   progress,
   onManageAccount,
   onSignOut,
+  plan,
 }: {
   profile: DashboardProfile;
   assessment: DashboardAssessment | null;
@@ -69,6 +70,8 @@ export function DashboardView({
   progress: TreatmentProgress;
   onManageAccount?: () => void;
   onSignOut?: () => void;
+  /** The server-rendered "Your QUINT plan" card (account page only; the QA console preview omits it). */
+  plan?: ReactNode;
 }) {
   const { t } = useI18n();
   const acc = t.account;
@@ -84,7 +87,10 @@ export function DashboardView({
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-        <ProgressCard progress={progress} assessment={assessment} assessmentLoading={assessmentLoading} />
+        <div className="space-y-6">
+          <ProgressCard progress={progress} assessment={assessment} assessmentLoading={assessmentLoading} />
+          {plan}
+        </div>
         <ProfileCard profile={profile} onManageAccount={onManageAccount} onSignOut={onSignOut} />
       </div>
     </div>

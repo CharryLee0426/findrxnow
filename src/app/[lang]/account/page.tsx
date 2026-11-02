@@ -1,9 +1,11 @@
 import { UserButton } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { lang as langParam } from "next/root-params";
 import { AccountDashboard } from "@/components/account/account-dashboard";
+import { PlanCard, PlanCardSkeleton } from "@/components/account/plan-card";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
 import { defaultLocale, isLocale, localizedPath } from "@/lib/i18n/config";
@@ -14,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: getDictionary(isLocale(lang) ? lang : defaultLocale).meta.account, robots: { index: false } };
 }
 
-export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
+export default async function AccountPage({ params, searchParams }: PageProps<"/[lang]/account">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
@@ -37,7 +39,13 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/account
         </div>
       </header>
       <main id="main" className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
-        <AccountDashboard />
+        <AccountDashboard
+          plan={
+            <Suspense fallback={<PlanCardSkeleton />}>
+              <PlanCard t={t} locale={lang} searchParams={searchParams} />
+            </Suspense>
+          }
+        />
       </main>
     </div>
   );

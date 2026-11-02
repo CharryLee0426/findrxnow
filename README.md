@@ -8,7 +8,8 @@ Everything still runs on development services:
 
 - **Clerk**: development instance of the "Vigor" application (`pk_test_…` keys).
 - **Convex**: dev deployment of the `findrxnow` project (team `charry-lee`), shared by local dev and Vercel. It needs `CLERK_JWT_ISSUER_DOMAIN` (the Clerk Frontend API URL), set with `npx convex env set`.
-- **Vercel**: project `charrylees-projects/findrxnow`, connected to this GitHub repo. Production and Preview env vars hold the Clerk test keys, `NEXT_PUBLIC_CONVEX_URL` (the Convex dev deployment) and `ENABLE_INTERNAL_TOOLS=true`. Pages are `noindex` unless `ALLOW_INDEXING=true`.
+- **Vercel**: project `charrylees-projects/findrxnow`, connected to this GitHub repo. Production and Preview env vars hold the Clerk test keys, `NEXT_PUBLIC_CONVEX_URL` (the Convex dev deployment), `STRIPE_SECRET_KEY` (test mode) and `ENABLE_INTERNAL_TOOLS=true`. Pages are `noindex` unless `ALLOW_INDEXING=true`.
+- **Stripe**: test-mode sandbox "findrxnow sandbox". The QUINT product has a $99/month price with the lookup key `quint_monthly`.
 - **Support email**: set `NEXT_PUBLIC_SUPPORT_EMAIL` to a confirmed, monitored inbox to show it in the footer and on the account page. While it is unset, no contact address is shown.
 
 ## Run locally
@@ -35,7 +36,7 @@ When a visitor arrives at an unprefixed URL from outside the site, the saved cho
 | `/` · `/es` | Homepage — mechanism, benefits, comparison, process, safety information |
 | `/get-started` · `/es/get-started` | Questionnaire (SHIM / IIEF-5 scoring) and result |
 | `/sign-in`, `/sign-up` · `/es/sign-in`, `/es/sign-up` | Clerk — email, Google, Apple, Facebook, X |
-| `/account` · `/es/account` | Patient dashboard (signed in only) |
+| `/account` · `/es/account` | Patient dashboard (signed in only), with the QUINT plan card and Stripe checkout |
 | `/internal` · `/es/internal` | QA console: every result, the questionnaire and the dashboard with mock data. Available in `next dev`; production builds need `ENABLE_INTERNAL_TOOLS=true` |
 
 ## How data flows
@@ -43,6 +44,16 @@ When a visitor arrives at an unprefixed URL from outside the site, the saved cho
 - Questionnaire answers are scored in `src/lib/assessment.ts`, shared by the browser and Convex (the server recomputes the score).
 - Signed-out submissions are stored anonymously with a hashed one-time claim token; the token stays in the browser and `SessionSync` attaches the assessment to the account after sign-up or sign-in.
 - Clerk session tokens carry `aud: "convex"` plus `name`/`email`/`picture` claims (instance config), which Convex verifies via `convex/auth.config.ts`.
+
+## Payments (Stripe)
+
+The account page shows a "Your QUINT plan" card. When the patient's latest assessment suggests treatment and has no safety flag (nitrates, recent heart event, very low blood pressure), it offers a monthly subscription through hosted Stripe Checkout; afterwards it shows the plan status and a "Manage billing" button that opens the Stripe billing portal (card, invoices, cancel at period end).
+
+- **Env vars**: `STRIPE_SECRET_KEY` is the only one required. `STRIPE_PRICE_LOOKUP_KEY` overrides the default `quint_monthly`. Without a secret key the card says payments aren't set up, and the site still builds.
+- **Price**: found by lookup key, so a new amount is a new Stripe price that takes over the same lookup key (transfer it in the dashboard), with no redeploy.
+- **Where state lives**: Stripe is the source of truth for the plan. The Stripe customer id is stored in the Clerk user's private metadata (`stripeCustomerId`), never sent to the browser. Checkout and the portal are server actions in `src/app/[lang]/account/actions.ts`; eligibility is re-checked on the server from Convex.
+- **Testing**: pay with `4242 4242 4242 4242`, any future expiry and any CVC.
+- **Not built yet**: webhooks (fulfilment, failed-payment emails, syncing status into Convex) and refunds when a provider declines, which are done by hand in the Stripe dashboard for now. Preview deployments sit behind Vercel deployment protection, so a webhook endpoint there needs a protection-bypass secret.
 
 ## Testing sign-up without real email
 
