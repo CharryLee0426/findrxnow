@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { openBillingPortal, startCheckout } from "@/app/[lang]/account/actions";
 import { CheckCircle, Lock } from "@/components/ui/icons";
 import { getPlanState, type PlanSubscription } from "@/lib/billing";
@@ -24,7 +25,7 @@ function formatPrice(unitAmount: number, currency: string, locale: Locale) {
 
 function MessageCard({ title, message }: { title: string; message: string }) {
   return (
-    <section className={CARD} aria-labelledby="plan-title">
+    <section id="plan" className={`${CARD} scroll-mt-24`} aria-labelledby="plan-title">
       <h2 id="plan-title" className="font-display text-xl font-extrabold tracking-tight text-ink">
         {title}
       </h2>
@@ -47,6 +48,7 @@ export async function PlanCard({
   locale: Locale;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  await connection(); // Per-patient billing state: request time only, never prerendered.
   const b = t.billing;
   const query = await searchParams;
   const rawNotice = typeof query.checkout === "string" ? query.checkout : null;
@@ -88,7 +90,7 @@ export async function PlanCard({
   if (!subscription && (!price || !amount)) return <MessageCard title={b.title} message={b.notConfigured} />;
 
   return (
-    <section className={CARD} aria-labelledby="plan-title">
+    <section id="plan" className={`${CARD} scroll-mt-24`} aria-labelledby="plan-title">
       {notice ? (
         <p
           role="status"
@@ -184,6 +186,54 @@ function StatusPill({ subscription, t }: { subscription: PlanSubscription; t: Di
     >
       {label}
     </span>
+  );
+}
+
+/**
+ * Under the "Clinician review" step: lets the patient start the plan now instead of waiting for the review
+ * (the provider still reviews the answers before anything is prescribed). Uses the same per-request plan state
+ * and server-side checks as the plan card; when a plan can't be started it says why instead of hiding.
+ */
+export async function PlanQuickAction({ t, locale }: { t: Dictionary; locale: Locale }) {
+  await connection(); // Per-patient billing state: request time only, never prerendered.
+  const b = t.billing;
+  const q = b.quick;
+  let state: Awaited<ReturnType<typeof getPlanState>>;
+  let price: Awaited<ReturnType<typeof getQuintPrice>>;
+  try {
+    [state, price] = await Promise.all([getPlanState(), getQuintPrice()]);
+  } catch {
+    return null; // The plan card below shows the load error.
+  }
+
+  const box = "mt-4 rounded-2xl px-4 py-4 ring-1 sm:px-5";
+  if (!state.configured || (!state.subscription && !price)) {
+    return <p className={`${box} bg-canvas text-[14px] text-muted ring-line`}>{b.notConfigured}</p>;
+  }
+  if (state.subscription) {
+    return (
+      <p className={`${box} flex flex-wrap items-center justify-between gap-3 bg-emerald-50 text-[14px] font-medium text-emerald-800 ring-emerald-200`}>
+        {q.active}
+        <a href="#plan" className="font-semibold underline underline-offset-4">
+          {q.view}
+        </a>
+      </p>
+    );
+  }
+  if (!state.eligibility.eligible) {
+    return <p className={`${box} bg-canvas text-[14px] text-ink-soft ring-line`}>{b.ineligible[state.eligibility.reason]}</p>;
+  }
+
+  const amount = format(b.perMonth, { price: formatPrice(price!.unitAmount, price!.currency, locale) });
+  return (
+    <div className={`${box} bg-brand-50/60 ring-brand-200`}>
+      <p className="text-[14px] leading-relaxed text-ink-soft">{q.lead}</p>
+      <form action={startCheckout.bind(null, locale)} className="mt-4">
+        <PlanSubmit pendingLabel={b.pending}>
+          {q.cta} · {amount}
+        </PlanSubmit>
+      </form>
+    </div>
   );
 }
 

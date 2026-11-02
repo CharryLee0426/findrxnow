@@ -2,6 +2,7 @@ import "server-only";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { api } from "@convex/_generated/api";
 import { fetchQuery } from "convex/nextjs";
+import { cache } from "react";
 import type Stripe from "stripe";
 import { CURRENT_SUBSCRIPTION_STATUSES, getStripe, isMissingResource, stripeMode } from "./stripe";
 
@@ -103,8 +104,11 @@ export async function getCurrentSubscription(stripe: Stripe, customerId: string)
   };
 }
 
-/** Everything the plan card needs, read with the signed-in user's identity. Throws on Stripe/network errors. */
-export async function getPlanState(): Promise<
+/**
+ * Everything the plan card needs, read with the signed-in user's identity. Throws on Stripe/network errors.
+ * Memoized per request, so the plan card and the review-step action share one set of Clerk/Stripe/Convex calls.
+ */
+export const getPlanState = cache(async function getPlanState(): Promise<
   | { configured: false }
   | { configured: true; subscription: PlanSubscription | null; eligibility: Eligibility; userId: string }
 > {
@@ -119,4 +123,4 @@ export async function getPlanState(): Promise<
     getEligibility(),
   ]);
   return { configured: true, subscription, eligibility, userId };
-}
+});

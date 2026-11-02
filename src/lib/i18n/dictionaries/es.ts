@@ -449,6 +449,12 @@ const es: Dictionary = {
       "needs-review":
         "Algunas de tus respuestas requieren la revisión de un profesional médico con licencia antes de que puedas comenzar un plan. Primero las revisará un profesional.",
     },
+    quick: {
+      lead: "No tienes que esperar la revisión para comenzar tu plan. Un profesional médico con licencia revisará tus respuestas antes de recetar cualquier cosa.",
+      cta: "Comenzar QUINT ahora",
+      active: "Tu plan de QUINT está activo. Un profesional médico con licencia está revisando tus respuestas.",
+      view: "Ver plan",
+    },
     notConfigured: "El pago en línea todavía no está configurado en esta implementación.",
     loadError: "No pudimos cargar tu plan en este momento. Actualiza la página en un momento.",
   },

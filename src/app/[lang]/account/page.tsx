@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { lang as langParam } from "next/root-params";
 import { AccountDashboard } from "@/components/account/account-dashboard";
-import { PlanCard, PlanCardSkeleton } from "@/components/account/plan-card";
+import { PlanCard, PlanCardSkeleton, PlanQuickAction } from "@/components/account/plan-card";
 import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { Logo } from "@/components/site/logo";
 import { defaultLocale, isLocale, localizedPath } from "@/lib/i18n/config";
@@ -43,6 +43,11 @@ export default async function AccountPage({ params, searchParams }: PageProps<"/
           plan={
             <Suspense fallback={<PlanCardSkeleton />}>
               <PlanCard t={t} locale={lang} searchParams={searchParams} />
+            </Suspense>
+          }
+          reviewAction={
+            <Suspense fallback={null}>
+              <PlanQuickAction t={t} locale={lang} />
             </Suspense>
           }
         />

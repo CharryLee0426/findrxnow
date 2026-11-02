@@ -21,8 +21,8 @@ function signInProviders(user: UserResource): SignInProvider[] {
   return [...providers];
 }
 
-/** `plan` is the server-rendered plan card, passed through to the dashboard grid. */
-export function AccountDashboard({ plan }: { plan?: ReactNode }) {
+/** `plan` (the plan card) and `reviewAction` (start the plan from the review step) are server-rendered slots. */
+export function AccountDashboard({ plan, reviewAction }: { plan?: ReactNode; reviewAction?: ReactNode }) {
   const { locale } = useI18n();
   const { user, isLoaded } = useUser();
   const { openUserProfile, signOut } = useClerk();
@@ -51,6 +51,7 @@ export function AccountDashboard({ plan }: { plan?: ReactNode }) {
       onManageAccount={() => openUserProfile()}
       onSignOut={() => signOut({ redirectUrl: localizedPath(locale) })}
       plan={plan}
+      reviewAction={reviewAction}
     />
   );
 }

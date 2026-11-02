@@ -63,6 +63,7 @@ export function DashboardView({
   onManageAccount,
   onSignOut,
   plan,
+  reviewAction,
 }: {
   profile: DashboardProfile;
   assessment: DashboardAssessment | null;
@@ -72,6 +73,8 @@ export function DashboardView({
   onSignOut?: () => void;
   /** The server-rendered "Your QUINT plan" card (account page only; the QA console preview omits it). */
   plan?: ReactNode;
+  /** Server-rendered action under "Clinician review": start the plan now instead of waiting for the review. */
+  reviewAction?: ReactNode;
 }) {
   const { t } = useI18n();
   const acc = t.account;
@@ -88,7 +91,12 @@ export function DashboardView({
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <div className="space-y-6">
-          <ProgressCard progress={progress} assessment={assessment} assessmentLoading={assessmentLoading} />
+          <ProgressCard
+            progress={progress}
+            assessment={assessment}
+            assessmentLoading={assessmentLoading}
+            reviewAction={reviewAction}
+          />
           {plan}
         </div>
         <ProfileCard profile={profile} onManageAccount={onManageAccount} onSignOut={onSignOut} />
@@ -101,10 +109,12 @@ function ProgressCard({
   progress,
   assessment,
   assessmentLoading,
+  reviewAction,
 }: {
   progress: TreatmentProgress;
   assessment: DashboardAssessment | null;
   assessmentLoading: boolean;
+  reviewAction?: ReactNode;
 }) {
   const { t } = useI18n();
   const acc = t.account;
@@ -168,6 +178,7 @@ function ProgressCard({
                 </p>
                 {i === 0 && <AssessmentDetails assessment={assessment} loading={assessmentLoading} />}
                 {i === 1 && status === "in_progress" && <ReviewTimeline />}
+                {i === 1 && reviewAction}
               </div>
             </li>
           );

@@ -436,6 +436,12 @@ const en = {
       "needs-review":
         "Some of your answers need a licensed provider's review before you can start a plan. A provider will look at them first.",
     },
+    quick: {
+      lead: "You don't have to wait for the review to start your plan. A licensed provider still reviews your answers before anything is prescribed.",
+      cta: "Start QUINT now",
+      active: "Your QUINT plan is active. A licensed provider is reviewing your answers.",
+      view: "View plan",
+    },
     notConfigured: "Online payment isn't set up on this deployment yet.",
     loadError: "We couldn't load your plan right now. Please refresh in a moment.",
   },
