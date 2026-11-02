@@ -2,15 +2,16 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { openBillingPortal, startCheckout } from "@/app/[lang]/account/actions";
 import { CheckCircle, Lock } from "@/components/ui/icons";
+import type { HealthCondition } from "@/lib/assessment";
 import { getPlanState, type PlanSubscription } from "@/lib/billing";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { format } from "@/lib/i18n/format";
+import { format, formatList } from "@/lib/i18n/format";
 import { getQuintPrice, getStripe, isStripeTestMode } from "@/lib/stripe";
 import { LocalDate } from "./local-date";
 import { PlanSubmit } from "./plan-submit";
 
-type Notice = "success" | "successReview" | "cancelled" | "already" | "ineligible" | "unavailable";
+type Notice = "success" | "successReview" | "successFlagged" | "cancelled" | "already" | "ineligible" | "unavailable";
 const QUERY_NOTICES = new Set<Notice>(["success", "cancelled", "already", "ineligible", "unavailable"]);
 
 const CARD = "rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-line sm:p-8";
@@ -74,6 +75,8 @@ export async function PlanCard({
     if (session?.status !== "complete" || session.client_reference_id !== state.userId) notice = null;
     else if (!state.eligibility.eligible || state.eligibility.assessmentId !== session.metadata?.assessmentId) {
       notice = "successReview";
+    } else if (state.eligibility.safetyFlags.length > 0) {
+      notice = "successFlagged";
     }
   }
 
@@ -97,7 +100,7 @@ export async function PlanCard({
           className={`mb-6 rounded-2xl px-4 py-3 text-[14px] font-medium ${
             notice === "success"
               ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
-              : notice === "successReview"
+              : notice === "successReview" || notice === "successFlagged"
                 ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200"
                 : "bg-canvas text-ink-soft ring-1 ring-line"
           }`}
@@ -144,6 +147,9 @@ export async function PlanCard({
             ))}
           </ul>
           <p className="mt-5 text-[14px] leading-relaxed text-muted">{b.chargeNote}</p>
+          {state.eligibility.safetyFlags.length > 0 ? (
+            <FlagNote flags={state.eligibility.safetyFlags} t={t} locale={locale} className="mt-5" />
+          ) : null}
           <form action={startCheckout.bind(null, locale)} className="mt-6">
             <PlanSubmit pendingLabel={b.pending}>
               {b.cta} · {amount}
@@ -225,15 +231,46 @@ export async function PlanQuickAction({ t, locale }: { t: Dictionary; locale: Lo
   }
 
   const amount = format(b.perMonth, { price: formatPrice(price!.unitAmount, price!.currency, locale) });
+  const flags = state.eligibility.safetyFlags;
   return (
     <div className={`${box} bg-brand-50/60 ring-brand-200`}>
-      <p className="text-[14px] leading-relaxed text-ink-soft">{q.lead}</p>
+      {flags.length > 0 ? (
+        <FlagNote flags={flags} t={t} locale={locale} />
+      ) : (
+        <p className="text-[14px] leading-relaxed text-ink-soft">{q.lead}</p>
+      )}
       <form action={startCheckout.bind(null, locale)} className="mt-4">
         <PlanSubmit pendingLabel={b.pending}>
           {q.cta} · {amount}
         </PlanSubmit>
       </form>
     </div>
+  );
+}
+
+/**
+ * Shown when the assessment carries safety flags: the patient can still start the plan now, but is told plainly
+ * that a provider must confirm QUINT is safe for them before anything is prescribed.
+ */
+function FlagNote({
+  flags,
+  t,
+  locale,
+  className = "",
+}: {
+  flags: HealthCondition[];
+  t: Dictionary;
+  locale: Locale;
+  className?: string;
+}) {
+  const conditions = formatList(
+    flags.map((flag) => t.result.safety.conditions[flag]),
+    locale,
+  );
+  return (
+    <p className={`rounded-xl bg-amber-50 px-3.5 py-3 text-[14px] leading-relaxed text-amber-900 ring-1 ring-amber-200 ${className}`}>
+      {format(t.billing.flagged.note, { conditions })}
+    </p>
   );
 }
 

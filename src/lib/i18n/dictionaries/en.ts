@@ -425,6 +425,8 @@ const en = {
       success: "You're subscribed. A licensed provider will review your assessment next.",
       successReview:
         "You're subscribed. Your answers changed after checkout started, so a licensed provider will review them before anything is prescribed.",
+      successFlagged:
+        "You're subscribed. Because of your health answers, a licensed provider will confirm QUINT is safe for you before anything is prescribed.",
       cancelled: "Checkout was cancelled. You haven't been charged.",
       already: "You already have a QUINT plan. Manage it below.",
       ineligible: "Your latest assessment needs to qualify before you can start a plan.",
@@ -433,14 +435,15 @@ const en = {
     ineligible: {
       "no-assessment": "Take the 7-question assessment first to see whether QUINT may be right for you.",
       "not-needed": "Your latest assessment doesn't suggest treatment, so there's no plan to start.",
-      "needs-review":
-        "Some of your answers need a licensed provider's review before you can start a plan. A provider will look at them first.",
     },
     quick: {
       lead: "You don't have to wait for the review to start your plan. A licensed provider still reviews your answers before anything is prescribed.",
       cta: "Start QUINT now",
       active: "Your QUINT plan is active. A licensed provider is reviewing your answers.",
       view: "View plan",
+    },
+    flagged: {
+      note: "Your answers mention {conditions}. You can start your plan now, but a licensed provider must confirm QUINT is safe for you before anything is prescribed. If it isn't, the charge is refunded.",
     },
     notConfigured: "Online payment isn't set up on this deployment yet.",
     loadError: "We couldn't load your plan right now. Please refresh in a moment.",

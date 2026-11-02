@@ -47,7 +47,7 @@ When a visitor arrives at an unprefixed URL from outside the site, the saved cho
 
 ## Payments (Stripe)
 
-The account page shows a "Your QUINT plan" card. When the patient's latest assessment suggests treatment and has no safety flag (nitrates, recent heart event, very low blood pressure), it offers a monthly subscription through hosted Stripe Checkout; afterwards it shows the plan status and a "Manage billing" button that opens the Stripe billing portal (card, invoices, cancel at period end).
+The account page shows a "Your QUINT plan" card, and a "Start QUINT now" button under the "Clinician review" step so patients don't have to wait for the review. When the patient's latest assessment suggests treatment, both offer a monthly subscription through hosted Stripe Checkout; afterwards they show the plan status and a "Manage billing" button that opens the Stripe billing portal (card, invoices, cancel at period end). Safety flags (nitrates, recent heart event, very low blood pressure) don't block payment: the patient is told a provider must confirm QUINT is safe before anything is prescribed (refund if not), and the session and subscription metadata carry `safetyFlags` and `providerReviewRequired=true` for the care team.
 
 - **Env vars**: `STRIPE_SECRET_KEY` is the only one required. `STRIPE_PRICE_LOOKUP_KEY` overrides the default `quint_monthly`. Without a secret key the card says payments aren't set up, and the site still builds.
 - **Price**: found by lookup key, so a new amount is a new Stripe price that takes over the same lookup key (transfer it in the dashboard), with no redeploy.

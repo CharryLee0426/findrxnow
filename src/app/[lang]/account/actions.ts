@@ -87,6 +87,14 @@ async function checkoutTarget(userId: string, locale: Locale, origin: string): P
   const open = await stripe.checkout.sessions.list({ customer: customerId, status: "open", limit: 20 });
   await Promise.all(open.data.map((session) => stripe.checkout.sessions.expire(session.id)));
 
+  // Recorded on the session and the subscription so the care team sees which paid plans need a safety review.
+  const reviewMetadata = {
+    clerkUserId: userId,
+    assessmentId: eligibility.assessmentId,
+    safetyFlags: eligibility.safetyFlags.join(",") || "none",
+    providerReviewRequired: eligibility.safetyFlags.length > 0 ? "true" : "false",
+    app: "findrxnow",
+  };
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     customer: customerId,
@@ -95,8 +103,8 @@ async function checkoutTarget(userId: string, locale: Locale, origin: string): P
     success_url: accountUrl(origin, locale, "checkout=success&session_id={CHECKOUT_SESSION_ID}"),
     cancel_url: accountUrl(origin, locale, "checkout=cancelled"),
     client_reference_id: userId,
-    metadata: { clerkUserId: userId, assessmentId: eligibility.assessmentId, app: "findrxnow" },
-    subscription_data: { metadata: { clerkUserId: userId, assessmentId: eligibility.assessmentId, app: "findrxnow" } },
+    metadata: reviewMetadata,
+    subscription_data: { metadata: reviewMetadata },
     // The prescription ships to the patient, so collect a US delivery address and keep it on the customer.
     shipping_address_collection: { allowed_countries: ["US"] },
     customer_update: { address: "auto", shipping: "auto", name: "auto" },

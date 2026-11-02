@@ -3,6 +3,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server";
 import { api } from "@convex/_generated/api";
 import { fetchQuery } from "convex/nextjs";
 import { cache } from "react";
+import type { HealthCondition } from "@/lib/assessment";
 import type Stripe from "stripe";
 import { CURRENT_SUBSCRIPTION_STATUSES, getStripe, isMissingResource, stripeMode } from "./stripe";
 
@@ -13,13 +14,14 @@ import { CURRENT_SUBSCRIPTION_STATUSES, getStripe, isMissingResource, stripeMode
  */
 
 export type Eligibility =
-  | { eligible: true; assessmentId: string }
-  | { eligible: false; reason: "no-assessment" | "not-needed" | "needs-review" };
+  | { eligible: true; assessmentId: string; safetyFlags: HealthCondition[] }
+  | { eligible: false; reason: "no-assessment" | "not-needed" };
 
 /**
- * Whether the patient may start a plan, decided on the server from their latest assessment: it must suggest
- * treatment and carry no safety flag (nitrates, recent heart event, very low blood pressure) — those need a
- * provider's review before anything is sold.
+ * Whether the patient may start a plan, decided on the server from their latest assessment: it must exist and
+ * suggest treatment. Safety flags (nitrates, recent heart event, very low blood pressure) don't block the plan —
+ * the patient may start it without waiting for the clinician review — but they are returned so the page can say
+ * a provider must confirm QUINT is safe first, and they are recorded on the Stripe subscription for the team.
  */
 export async function getEligibility(): Promise<Eligibility> {
   const { getToken } = await auth();
@@ -28,8 +30,7 @@ export async function getEligibility(): Promise<Eligibility> {
   const assessment = token ? await fetchQuery(api.assessments.latestForMe, {}, { token }) : null;
   if (!assessment) return { eligible: false, reason: "no-assessment" };
   if (!assessment.needsTreatment) return { eligible: false, reason: "not-needed" };
-  if (assessment.safetyFlags.length > 0) return { eligible: false, reason: "needs-review" };
-  return { eligible: true, assessmentId: assessment._id };
+  return { eligible: true, assessmentId: assessment._id, safetyFlags: assessment.safetyFlags };
 }
 
 const metadataKey = () => (stripeMode() === "live" ? "stripeCustomerIdLive" : "stripeCustomerIdTest");

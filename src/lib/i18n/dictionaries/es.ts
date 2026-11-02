@@ -438,6 +438,8 @@ const es: Dictionary = {
       success: "Ya tienes tu plan. A continuación, un profesional médico con licencia revisará tu evaluación.",
       successReview:
         "Ya tienes tu plan. Tus respuestas cambiaron después de iniciar el pago, así que un profesional médico con licencia las revisará antes de recetar cualquier cosa.",
+      successFlagged:
+        "Ya tienes tu plan. Por tus respuestas de salud, un profesional médico con licencia confirmará que QUINT es seguro para ti antes de recetar cualquier cosa.",
       cancelled: "Cancelaste el pago. No se te cobró nada.",
       already: "Ya tienes un plan de QUINT. Adminístralo abajo.",
       ineligible: "Tu evaluación más reciente debe cumplir los requisitos antes de que puedas comenzar un plan.",
@@ -446,14 +448,15 @@ const es: Dictionary = {
     ineligible: {
       "no-assessment": "Primero responde la evaluación de 7\u00a0preguntas para saber si QUINT podría ser adecuado para ti.",
       "not-needed": "Tu evaluación más reciente no indica que necesites tratamiento, así que no hay un plan que comenzar.",
-      "needs-review":
-        "Algunas de tus respuestas requieren la revisión de un profesional médico con licencia antes de que puedas comenzar un plan. Primero las revisará un profesional.",
     },
     quick: {
       lead: "No tienes que esperar la revisión para comenzar tu plan. Un profesional médico con licencia revisará tus respuestas antes de recetar cualquier cosa.",
       cta: "Comenzar QUINT ahora",
       active: "Tu plan de QUINT está activo. Un profesional médico con licencia está revisando tus respuestas.",
       view: "Ver plan",
+    },
+    flagged: {
+      note: "Tus respuestas mencionan {conditions}. Puedes comenzar tu plan ahora, pero un profesional médico con licencia debe confirmar que QUINT es seguro para ti antes de recetar cualquier cosa. Si no lo es, se te reembolsa el cargo.",
     },
     notConfigured: "El pago en línea todavía no está configurado en esta implementación.",
     loadError: "No pudimos cargar tu plan en este momento. Actualiza la página en un momento.",
