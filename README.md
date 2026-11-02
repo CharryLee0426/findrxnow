@@ -37,12 +37,34 @@ When a visitor arrives at an unprefixed URL from outside the site, the saved cho
 | `/sign-in`, `/sign-up` · `/es/sign-in`, `/es/sign-up` | Clerk — email, Google, Apple, Facebook, X |
 | `/account` · `/es/account` | Patient dashboard (signed in only) |
 | `/internal` · `/es/internal` | QA console: every result, the questionnaire and the dashboard with mock data. Available in `next dev`; production builds need `ENABLE_INTERNAL_TOOLS=true` |
+| `/internal/payments` | Staff payments console: onboard clinicians (Stripe Connect), pay review fees, invoice treatment. Same `ENABLE_INTERNAL_TOOLS` gate, plus the signed-in email must be in Convex `ADMIN_EMAILS` |
 
 ## How data flows
 
 - Questionnaire answers are scored in `src/lib/assessment.ts`, shared by the browser and Convex (the server recomputes the score).
 - Signed-out submissions are stored anonymously with a hashed one-time claim token; the token stays in the browser and `SessionSync` attaches the assessment to the account after sign-up or sign-in.
 - Clerk session tokens carry `aud: "convex"` plus `name`/`email`/`picture` claims (instance config), which Convex verifies via `convex/auth.config.ts`.
+
+## Payments (Stripe)
+
+Stripe sandbox "findrxnow sandbox". The design follows Stripe's implementation planner:
+
+1. **Visit fee — Payments.** The dashboard's payment card calls `stripe:createVisitCheckout` (Convex action) and redirects to Stripe-hosted Checkout. Fulfillment is driven by the webhook (`checkout.session.completed` / `async_payment_succeeded`), never by the return page; the card updates live when the order flips to `paid`.
+2. **Clinician review fee — Connect.** Marketplace with *separate charges and transfers*. Clinicians are Accounts v2 recipients (Express Dashboard, platform-owned fees and losses) onboarded with Stripe's embedded components. Staff release the flat fee from the visit charge (`source_transaction`); FindRxNow keeps the difference. No `application_fee_amount`.
+3. **Treatment — Invoicing.** After approval, staff send a Stripe invoice; the patient pays on the Hosted Invoice Page and `invoice.paid` marks it paid.
+4. **Tax.** Product tax codes are set (`txcd_20060027` Medical Professional Services, `txcd_32020001` Prescription Drugs — confirm with your tax advisor). `automatic_tax` stays off until `STRIPE_AUTOMATIC_TAX=on`; turn that on only after adding a head office and registrations in Stripe Tax.
+
+Prices, tax codes and the clinician fee are **placeholders** in `src/lib/billing.ts`. Keep health information out of Stripe: product names are generic and only contact details go on the Customer.
+
+| Where | Variable | |
+| --- | --- | --- |
+| `.env.local` / Vercel | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Embedded Connect components |
+| `.env.local` | `STRIPE_SECRET_KEY` | Local scripts only; the app's Stripe calls run in Convex |
+| Convex (`npx convex env set`) | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ADMIN_EMAILS`, optional `STRIPE_AUTOMATIC_TAX=on` | |
+
+`npx convex run stripe:setup` creates the Products/Prices (by lookup key) and the webhook endpoint `https://<deployment>.convex.site/stripe/webhook`, and prints the signing secret only when the endpoint is new. Run it once per Convex deployment and store that secret as `STRIPE_WEBHOOK_SECRET`.
+
+Test with card `4242 4242 4242 4242`, any future expiry and CVC. Before onboarding clinicians, accept platform loss liability in the Stripe Dashboard (Settings → Connect → Platform profile); Stripe rejects recipient accounts until then.
 
 ## Testing sign-up without real email
 

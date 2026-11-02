@@ -302,6 +302,18 @@ export const clinicianAccountSession = action({
   },
 });
 
+/** One-time login link to the clinician's Express Dashboard (earnings, payouts, bank details). */
+export const clinicianDashboardLink = action({
+  args: { clinicianId: v.id("clinicians") },
+  handler: async (ctx, { clinicianId }): Promise<string> => {
+    await requireAdmin(ctx);
+    const clinician = await ctx.runQuery(internal.payments.getClinician, { clinicianId });
+    if (!clinician) throw new ConvexError("Clinician not found");
+    const link = await stripeClient().accounts.createLoginLink(clinician.stripeAccountId);
+    return link.url;
+  },
+});
+
 /**
  * Pays the clinician's flat review fee from a paid visit. `source_transaction` ties the transfer to the patient's
  * charge, so it waits for those funds; the idempotency key prevents paying twice for one order.
