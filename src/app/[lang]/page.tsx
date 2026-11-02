@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { lang as langParam } from "next/root-params";
-import { Comparison } from "@/components/home/comparison";
-import { Hero } from "@/components/home/hero";
-import { Process } from "@/components/home/process";
-import { SafetyInfo } from "@/components/home/safety-info";
 import { landingFontVariables } from "@/components/landing/fonts";
+import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { QuintSection } from "@/components/landing/quint-section";
+import { SafetyFaq } from "@/components/landing/safety-faq";
+import { StatTiles } from "@/components/landing/stat-tiles";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { defaultLocale, isLocale } from "@/lib/i18n/config";
@@ -14,9 +15,26 @@ import { localeAlternates } from "@/lib/i18n/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await langParam();
-  return { alternates: localeAlternates(isLocale(lang) ? lang : defaultLocale, "/") };
+  const locale = isLocale(lang) ? lang : defaultLocale;
+  const t = getDictionary(locale);
+  return {
+    alternates: localeAlternates(locale, "/"),
+    openGraph: {
+      type: "website",
+      siteName: "FindRxNow",
+      title: t.meta.title,
+      description: t.meta.description,
+      locale: locale === "es" ? "es_US" : "en_US",
+      alternateLocale: locale === "es" ? ["en_US"] : ["es_US"],
+    },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+  };
 }
 
+/**
+ * QUINT landing page (spec §3): nav, hero, assessment stat tiles, how it works, QUINT 5-in-1,
+ * 7-day delivery, safety + FAQ, footer with the §7 compliance copy.
+ */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -30,9 +48,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Navbar />
       <main id="main">
         <Hero t={t} locale={lang} />
-        <Comparison t={t} />
-        <Process t={t} locale={lang} />
-        <SafetyInfo t={t} />
+        <StatTiles t={t} />
+        <HowItWorks t={t} />
+        <QuintSection t={t} locale={lang} />
+        <SafetyFaq t={t} />
       </main>
       <Footer t={t} locale={lang} />
     </div>

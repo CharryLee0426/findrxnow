@@ -1,8 +1,8 @@
 const en = {
   meta: {
-    title: "FindRxNow — Prescription ED treatment through an online assessment",
+    title: "QUINT — 5-in-1 prescription ED tablet, prescribed online · FindRxNow",
     description:
-      "Explore prescription options for erection difficulties through an online medical assessment. Treatment is prescribed only when appropriate.",
+      "QUINT combines five actives in one sublingual tablet. Works fast, lasts long. 7-question online assessment, instant result, delivered in 7 days.",
     getStarted: "ED assessment",
     signIn: "Sign in",
     signUp: "Create your account",
@@ -26,93 +26,152 @@ const en = {
     skipToContent: "Skip to content",
   },
   nav: {
-    science: "How it works",
-    compare: "Compare",
-    process: "Our process",
+    howItWorks: "How it works",
+    quint: "QUINT",
+    delivery: "Delivery",
     safety: "Safety",
+    start: "Start assessment",
+    wordmarkBy: "by FindRxNow",
+    homeLabel: "QUINT by FindRxNow — home",
   },
   hero: {
-    eyebrow: "Prescription ED care",
-    titleLine1: "ED treatment.",
-    titleLine2: "More confidence.",
-    titleLine3: "More connection.",
-    subtitle:
-      "Explore prescription options for erection difficulties through an online medical assessment. Treatment is prescribed only when appropriate.",
-    cta: "Start my assessment",
-    ctaNote: "7 questions · Instant result",
+    eyebrow: "PRESCRIPTION ED TREATMENT · 100% ONLINE",
+    title: "Five actives. One tablet.",
+    subheadline: "Works fast.",
+    subheadlineAccent: "Lasts long.",
+    lead: "QUINT combines sildenafil, tadalafil, apomorphine, oxytocin and dapoxetine in one sublingual tablet — prescribed by a licensed provider after a 7-question online assessment, compounded in the USA, delivered in 7 days.",
+    primaryCta: "Start the 7-question assessment",
+    secondaryCta: "How QUINT works",
+    trust: ["LICENSED PROVIDERS", "COMPOUNDED IN THE USA", "DISCREET 7-DAY DELIVERY"],
+    trustLabel: "Why QUINT",
     rxOnly: "Prescription required",
     nitrates: "Not for use with nitrates",
     safetyLink: "Important safety information",
-    imageAlt: "A smiling man and his partner sitting close together on a sofa in warm sunlight",
-    imageCaption: "Concept image · Not actual patients",
-    scrollHint: "Scroll",
+    tabletAlt: "QUINT sublingual tablet dissolving into bubbles",
   },
-  comparison: {
-    eyebrow: "Compare",
-    titleLine1: "Compare your",
-    titleAccent: "treatment options.",
-    subtitle:
-      "How common prescription options are taken, according to their FDA-approved labels. Your clinician helps decide what's appropriate for you.",
-    labelChip: "FDA-approved label",
-    sourceLink: "Prescribing information",
-    viagra: {
-      name: "Viagra®",
-      generic: "Sildenafil oral tablet",
-      facts: [
-        "Usually taken about 1 hour before sex.",
-        "The label allows dosing 30 minutes to 4 hours before sex.",
-        "A high-fat meal may delay when it starts to work.",
-      ],
-    },
-    cialis: {
-      name: "Cialis®",
-      generic: "Tadalafil oral tablet",
-      facts: [
-        "For as-needed use: at least 30 minutes before sex.",
-        "Improved erectile function up to 36 hours after dosing.",
-        "Can be taken with or without food.",
-      ],
-    },
-    ours: {
-      name: "Our treatment",
-      status: "Details pending verification",
-      summary: "Prescribed after your assessment",
-      facts: [
-        "Your clinician confirms the ingredients, dose and dosage form before anything is prescribed.",
-        "Onset, response window and food effect haven't been verified for this product yet, so we don't claim them.",
-        "Follow the instructions on your prescription label.",
-      ],
-    },
-    footnote:
-      "Educational summary of the FDA-approved prescribing information for Viagra® and Cialis®, not a head-to-head clinical comparison. Our treatment is shown separately and is not presented as the same as, or equivalent to, an FDA-approved product. Sexual stimulation is required, and individual response varies. Viagra® and Cialis® are registered trademarks of their respective owners; FindRxNow is not affiliated with or endorsed by them.",
+  stats: {
+    label: "The assessment at a glance",
+    items: [
+      { value: "7", label: "questions", sub: "About 2 minutes, on your phone." },
+      { value: "Instant", label: "result", sub: "Your eligibility shows the moment you finish." },
+    ],
   },
-  process: {
-    eyebrow: "Our process",
-    titleLine1: "Start with a",
-    titleLine2: "medical assessment.",
-    subtitle: "Three steps, online from the start. A licensed clinician decides whether treatment is right for you.",
+  howItWorks: {
+    title: "How it works",
     steps: [
+      { title: "Answer 7 questions", body: "Two minutes, no appointment, no awkward conversation." },
       {
-        step: "Step 1",
-        title: "Online assessment",
-        body: "Answer focused questions about your health, your erections and any medicines you take.",
-        meta: "7 questions",
+        title: "Get your result instantly",
+        body: "See whether QUINT is likely right for you before anyone reviews your file.",
       },
       {
-        step: "Step 2",
-        title: "Clinician review",
-        body: "A licensed clinician reviews your answers and decides whether treatment is appropriate for you.",
-        meta: "Prescribed only if appropriate",
+        title: "Provider review",
+        body: "A licensed provider reviews your profile and writes the prescription if appropriate, usually within 24 hours.",
       },
       {
-        step: "Step 3",
-        title: "Personalized treatment",
-        body: "If treatment is right for you, you get a plan with clear instructions on how to take it.",
-        meta: "Clear instructions",
+        title: "Delivered in 7 days",
+        body: "Compounded by a licensed US pharmacy and shipped in plain packaging to your door.",
       },
     ],
-    cta: "Start my assessment",
-    ctaNote: "Your screening result appears as soon as you finish.",
+  },
+  quint: {
+    eyebrow: "05 ACTIVES · ONE SUBLINGUAL TABLET",
+    title: "Meet QUINT. Five actives, one tablet.",
+    lead: "Two proven PDE5 inhibitors for firmness, two actives for arousal and connection, and dapoxetine so you last longer before climax. It dissolves under the tongue — nothing to swallow, nothing to plan.",
+    activeInLabel: "Active ingredient in",
+    newBadge: "NEW",
+    ingredients: [
+      {
+        name: "Sildenafil",
+        activeIn: "Viagra®",
+        title: "Works fast",
+        body: "Sublingual delivery starts working in about 15–30 minutes and supports firmness for 4–6 hours.",
+        chip: "FAST",
+      },
+      {
+        name: "Tadalafil",
+        activeIn: "Cialis®",
+        title: "Lasts long",
+        body: "Keeps blood-flow support going for up to 36 hours, so timing stops mattering.",
+        chip: "36 H",
+      },
+      {
+        name: "Apomorphine",
+        activeIn: "Uprima® (EU)",
+        title: "Primes arousal",
+        body: "A dopamine agonist that works on the brain side of arousal, not just blood flow.",
+        chip: "MIND",
+      },
+      {
+        name: "Oxytocin",
+        activeIn: "",
+        title: "Supports connection",
+        body: "Included to support desire and closeness alongside the physical actives.",
+        chip: "MOOD",
+      },
+      {
+        name: "Dapoxetine",
+        activeIn: "Priligy®",
+        title: "Lasts longer before climax",
+        body: "A fast-acting SSRI taken on demand that extends time to ejaculation for men who finish sooner than they'd like.",
+        chip: "NEW",
+      },
+    ],
+    evidence: {
+      title: "Lasts longer. Tested in 495 men.",
+      stats: [
+        {
+          value: "5.2 min vs 3.4",
+          label: "Average time to ejaculation with dapoxetine vs placebo at 12 weeks (+53 %)",
+        },
+        { value: "56.5 %", label: "Men who rated their control “better” or more, vs 35.4 % on placebo" },
+        { value: "1.6 %", label: "Stopped for side effects — the same rate as placebo" },
+      ],
+      finePrint:
+        "Randomized, double-blind, placebo-controlled phase III trial of dapoxetine 30–60 mg on demand added to a stable PDE5 inhibitor in 495 men with premature ejaculation and erectile dysfunction, 12 weeks. Most common side effects: nausea 9.2 %, headache 4.4 %, diarrhea 3.6 %, dizziness 2.4 %.",
+      citation: "McMahon CG et al., J Sex Med 2013;10(9):2312–25.",
+      citationLinkLabel: "Read the study abstract on PubMed (opens in a new tab)",
+      qualifier:
+        "The lasting-longer benefit applies to men who also finish sooner than they'd like. If firmness is your only concern, your provider may recommend a formulation without dapoxetine.",
+    },
+    footnote:
+      "Brand names show where each active ingredient is also found. QUINT is a compounded product and is not the same as, or equivalent to, any FDA-approved product. Sexual stimulation is required, and individual response varies. Viagra®, Cialis®, Uprima® and Priligy® are registered trademarks of their respective owners; FindRxNow is not affiliated with or endorsed by them.",
+    cta: "Start the 7-question assessment",
+    convergeLabel: "Five actives combined into one tablet",
+  },
+  delivery: {
+    eyebrow: "DISCREET DELIVERY",
+    title: "At your door in 7 days.",
+    lead: "Approved today, compounded this week, in your hands by day 7. Plain box, no pharmacy label on the outside.",
+    packageAlt: "QUINT delivery box in plain packaging",
+    timelineLabel: "Delivery timeline",
+    steps: [
+      { day: "DAY 0", title: "Assessment", body: "7 questions, instant result." },
+      { day: "DAY 1", title: "Provider review", body: "A licensed provider reviews and prescribes if appropriate." },
+      {
+        day: "DAY 2–5",
+        title: "Compounded and dispatched",
+        body: "Made to order by a licensed US pharmacy, then shipped tracked.",
+      },
+      { day: "DAY 7", title: "Delivered", body: "Plain packaging. Nothing on the outside says what is inside." },
+    ],
+    badges: ["TRACKED", "SIGNATURE-FREE", "PLAIN PACKAGING"],
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    items: [
+      {
+        question: "What is in QUINT?",
+        answer:
+          "QUINT is a compounded sublingual tablet containing sildenafil, tadalafil, apomorphine, oxytocin and dapoxetine. Strengths are set by your prescribing provider.",
+      },
+      {
+        question: "Who is dapoxetine for?",
+        answer:
+          "Dapoxetine is for men who also finish sooner than they would like. In a 495-man trial, adding it to an ED medication extended average time to ejaculation to 5.2 minutes versus 3.4 on placebo. If firmness is your only concern, your provider may suggest a formulation without it.",
+      },
+    ],
   },
   safety: {
     eyebrow: "Safety",
@@ -136,6 +195,14 @@ const en = {
         title: "Common side effects",
         body: "Headache, flushing, upset stomach, stuffy nose, back or muscle pain, dizziness and changes in vision can occur.",
       },
+      {
+        title: "Dapoxetine side effects",
+        body: "The most common side effects of dapoxetine are nausea, headache, diarrhea and dizziness.",
+      },
+      {
+        title: "Dapoxetine interactions",
+        body: "Dapoxetine should not be combined with other SSRIs, SNRIs, MAOIs, thioridazine, lithium, tramadol or potent CYP3A4 inhibitors without provider review.",
+      },
     ],
     more: "This is not a complete list of risks. ED medicines don't protect against sexually transmitted infections. Read the full prescribing information and ask your clinician about anything you're unsure of.",
     labels: { viagra: "Viagra® prescribing information", cialis: "Cialis® prescribing information" },
@@ -151,8 +218,13 @@ const en = {
     telehealth: "Telehealth consent",
     hipaa: "HIPAA notice",
     safety: "Safety information",
+    faq: "FAQ",
+    compliance: [
+      "QUINT is a compounded product. Compounded products are not approved or evaluated by the FDA for safety, effectiveness or quality, and are not generic versions of any FDA-approved medication. A prescription is written only if a licensed provider determines it is appropriate after your online assessment. Individual results vary.",
+      "Dapoxetine is approved for premature ejaculation in the EU and many other countries but is not FDA-approved in the United States. The clinical data shown was collected in men with premature ejaculation and erectile dysfunction who were already taking a PDE5 inhibitor.",
+    ],
     disclaimer:
-      "FindRxNow offers online medical assessments for erectile dysfunction. Prescription treatment is available only if a licensed clinician determines it is appropriate for you. Do not take ED medication with nitrates or riociguat. Information on this site is educational and is not medical advice. Viagra® and Cialis® are registered trademarks of their respective owners; FindRxNow is not affiliated with or endorsed by them.",
+      "FindRxNow offers online medical assessments for erectile dysfunction. Prescription treatment is available only if a licensed clinician determines it is appropriate for you. Do not take ED medication with nitrates or riociguat. Information on this site is educational and is not medical advice. Viagra®, Cialis®, Uprima® and Priligy® are registered trademarks of their respective owners; FindRxNow is not affiliated with or endorsed by them.",
     copyright: "© 2026 FindRxNow. All rights reserved.",
   },
   assessment: {

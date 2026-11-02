@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 const es: Dictionary = {
   meta: {
-    title: "FindRxNow — Tratamiento con receta para la DE mediante una evaluación en línea",
+    title: "QUINT — Tableta 5 en 1 para la DE, con receta médica en línea · FindRxNow",
     description:
-      "Explora opciones con receta para las dificultades de erección mediante una evaluación médica en línea. El tratamiento se receta solo cuando es apropiado.",
+      "QUINT combina cinco activos en una tableta sublingual. Actúa rápido, dura mucho. Evaluación en línea de 7 preguntas, resultado inmediato y entrega en 7 días.",
     getStarted: "Evaluación de DE",
     signIn: "Iniciar sesión",
     signUp: "Crea tu cuenta",
@@ -28,93 +28,156 @@ const es: Dictionary = {
     skipToContent: "Saltar al contenido",
   },
   nav: {
-    science: "Cómo funciona",
-    compare: "Compara",
-    process: "Nuestro proceso",
+    howItWorks: "Cómo funciona",
+    quint: "QUINT",
+    delivery: "Entrega",
     safety: "Seguridad",
+    start: "Comenzar evaluación",
+    wordmarkBy: "de FindRxNow",
+    homeLabel: "QUINT de FindRxNow — inicio",
   },
   hero: {
-    eyebrow: "Atención de la DE con receta",
-    titleLine1: "Tratamiento para la DE.",
-    titleLine2: "Más confianza.",
-    titleLine3: "Más conexión.",
-    subtitle:
-      "Explora opciones con receta para las dificultades de erección mediante una evaluación médica en línea. El tratamiento se receta solo cuando es apropiado.",
-    cta: "Comenzar mi evaluación",
-    ctaNote: "7 preguntas · Resultado inmediato",
+    eyebrow: "TRATAMIENTO CON RECETA PARA LA DE · 100\u00a0% EN LÍNEA",
+    title: "Cinco activos. Una tableta.",
+    subheadline: "Actúa rápido.",
+    subheadlineAccent: "Dura mucho.",
+    lead: "QUINT combina sildenafil, tadalafilo, apomorfina, oxitocina y dapoxetina en una sola tableta sublingual: un profesional médico con licencia te la receta después de una evaluación en línea de 7 preguntas, se prepara como medicamento compuesto en EE. UU. y te llega en 7 días.",
+    primaryCta: "Comenzar la evaluación de 7 preguntas",
+    secondaryCta: "Cómo funciona QUINT",
+    trust: ["PROFESIONALES CON LICENCIA", "PREPARADO EN EE. UU.", "ENTREGA DISCRETA EN 7 DÍAS"],
+    trustLabel: "Por qué QUINT",
     rxOnly: "Requiere receta médica",
     nitrates: "No se debe usar con nitratos",
     safetyLink: "Información importante de seguridad",
-    imageAlt: "Un hombre sonriente y su pareja sentados muy juntos en un sofá bajo una cálida luz del sol",
-    imageCaption: "Imagen conceptual · No son pacientes reales",
-    scrollHint: "Desliza",
+    tabletAlt: "Tableta sublingual QUINT disolviéndose en burbujas",
   },
-  comparison: {
-    eyebrow: "Compara",
-    titleLine1: "Compara tus",
-    titleAccent: "opciones de tratamiento.",
-    subtitle:
-      "Cómo se toman algunas opciones con receta comunes, según sus etiquetas aprobadas por la FDA. Tu profesional médico te ayuda a decidir qué es apropiado para ti.",
-    labelChip: "Etiqueta aprobada por la FDA",
-    sourceLink: "Información de prescripción",
-    viagra: {
-      name: "Viagra®",
-      generic: "Sildenafil, tableta oral",
-      facts: [
-        "Normalmente se toma alrededor de 1 hora antes de la actividad sexual.",
-        "La etiqueta permite tomarlo de 30 minutos a 4 horas antes.",
-        "Una comida alta en grasa puede retrasar el inicio de su efecto.",
-      ],
-    },
-    cialis: {
-      name: "Cialis®",
-      generic: "Tadalafilo, tableta oral",
-      facts: [
-        "Para uso según sea necesario: al menos 30 minutos antes de la actividad sexual.",
-        "Mejoró la función eréctil hasta 36 horas después de la dosis.",
-        "Se puede tomar con o sin alimentos.",
-      ],
-    },
-    ours: {
-      name: "Nuestro tratamiento",
-      status: "Detalles pendientes de verificación",
-      summary: "Se receta después de tu evaluación",
-      facts: [
-        "Tu profesional médico confirma los ingredientes, la dosis y la forma farmacéutica antes de recetar cualquier cosa.",
-        "Aún no se han verificado el inicio de acción, la ventana de respuesta ni el efecto de los alimentos para este producto, así que no los afirmamos.",
-        "Sigue las instrucciones de la etiqueta de tu receta.",
-      ],
-    },
-    footnote:
-      "Resumen educativo de la información de prescripción aprobada por la FDA para Viagra® y Cialis®; no es una comparación clínica directa. Nuestro tratamiento se muestra por separado y no se presenta como igual ni equivalente a un producto aprobado por la FDA. Se necesita estimulación sexual y la respuesta varía de una persona a otra. Viagra® y Cialis® son marcas registradas de sus respectivos propietarios; FindRxNow no está afiliado a ellos ni cuenta con su respaldo.",
+  stats: {
+    label: "La evaluación de un vistazo",
+    items: [
+      { value: "7", label: "preguntas", sub: "Unos 2 minutos, desde tu teléfono." },
+      { value: "Inmediato", label: "resultado", sub: "Sabrás si eres elegible en cuanto termines." },
+    ],
   },
-  process: {
-    eyebrow: "Nuestro proceso",
-    titleLine1: "Empieza con una",
-    titleLine2: "evaluación médica.",
-    subtitle: "Tres pasos, en línea desde el inicio. Un profesional médico con licencia decide si el tratamiento es adecuado para ti.",
+  howItWorks: {
+    title: "Cómo funciona",
     steps: [
+      { title: "Responde 7 preguntas", body: "Dos minutos, sin cita y sin conversaciones incómodas." },
       {
-        step: "Paso 1",
-        title: "Evaluación en línea",
-        body: "Responde preguntas puntuales sobre tu salud, tus erecciones y los medicamentos que tomas.",
-        meta: "7 preguntas",
+        title: "Recibe tu resultado al instante",
+        body: "Descubre si es probable que QUINT sea adecuado para ti antes de que alguien revise tu expediente.",
       },
       {
-        step: "Paso 2",
         title: "Revisión médica",
-        body: "Un profesional médico con licencia revisa tus respuestas y decide si el tratamiento es apropiado para ti.",
-        meta: "Se receta solo si es apropiado",
+        body: "Un profesional médico con licencia revisa tu perfil y emite la receta si es apropiado, por lo general en menos de 24 horas.",
       },
       {
-        step: "Paso 3",
-        title: "Tratamiento personalizado",
-        body: "Si el tratamiento es adecuado para ti, recibes un plan con instrucciones claras sobre cómo tomarlo.",
-        meta: "Instrucciones claras",
+        title: "Entrega en 7 días",
+        body: "Una farmacia con licencia en EE. UU. lo prepara como medicamento compuesto y te lo envía a tu puerta en un empaque discreto.",
       },
     ],
-    cta: "Comenzar mi evaluación",
-    ctaNote: "El resultado de tu evaluación aparece en cuanto terminas.",
+  },
+  quint: {
+    eyebrow: "05 ACTIVOS · UNA TABLETA SUBLINGUAL",
+    title: "Conoce QUINT. Cinco activos, una tableta.",
+    lead: "Dos inhibidores de la PDE5 probados para la firmeza, dos activos para la excitación y la conexión, y dapoxetina para que dures más antes del clímax. Se disuelve debajo de la lengua: nada que tragar, nada que planear.",
+    activeInLabel: "Ingrediente activo de",
+    newBadge: "NUEVO",
+    ingredients: [
+      {
+        name: "Sildenafil",
+        activeIn: "Viagra®",
+        title: "Actúa rápido",
+        body: "Por vía sublingual, empieza a actuar en unos 15–30 minutos y favorece la firmeza durante 4–6 horas.",
+        chip: "RÁPIDO",
+      },
+      {
+        name: "Tadalafilo",
+        activeIn: "Cialis®",
+        title: "Dura mucho",
+        body: "Mantiene el apoyo al flujo sanguíneo hasta por 36 horas, para que el momento deje de importar.",
+        chip: "36 H",
+      },
+      {
+        name: "Apomorfina",
+        activeIn: "Uprima® (UE)",
+        title: "Prepara la excitación",
+        body: "Un agonista de la dopamina que actúa en la parte cerebral de la excitación, no solo en el flujo sanguíneo.",
+        chip: "MENTE",
+      },
+      {
+        name: "Oxitocina",
+        activeIn: "",
+        title: "Favorece la conexión",
+        body: "Se incluye para favorecer el deseo y la cercanía junto con los activos físicos.",
+        chip: "ÁNIMO",
+      },
+      {
+        name: "Dapoxetina",
+        activeIn: "Priligy®",
+        title: "Dura más antes del clímax",
+        body: "Un ISRS de acción rápida que se toma a demanda y prolonga el tiempo hasta la eyaculación en hombres que terminan antes de lo que quisieran.",
+        chip: "NUEVO",
+      },
+    ],
+    evidence: {
+      title: "Dura más. Estudiado en 495 hombres.",
+      stats: [
+        {
+          value: "5.2 min vs 3.4",
+          label: "Tiempo promedio hasta la eyaculación con dapoxetina frente a placebo a las 12 semanas (+53 %)",
+        },
+        { value: "56.5 %", label: "Hombres que calificaron su control como “mejor” o superior, frente al 35.4 % con placebo" },
+        { value: "1.6 %", label: "Dejaron el tratamiento por efectos secundarios: la misma tasa que con placebo" },
+      ],
+      finePrint:
+        "Ensayo de fase III aleatorizado, doble ciego y controlado con placebo, de 12 semanas, con dapoxetina de 30–60 mg a demanda añadida a un tratamiento estable con un inhibidor de la PDE5, en 495 hombres con eyaculación precoz y disfunción eréctil. Efectos secundarios más comunes: náuseas 9.2 %, dolor de cabeza 4.4 %, diarrea 3.6 %, mareo 2.4 %.",
+      citation: "McMahon CG et al., J Sex Med 2013;10(9):2312–25.",
+      citationLinkLabel: "Lee el resumen del estudio en PubMed (se abre en una pestaña nueva)",
+      qualifier:
+        "El beneficio de durar más se aplica a los hombres que además terminan antes de lo que quisieran. Si tu única preocupación es la firmeza, tu profesional médico puede recomendarte una formulación sin dapoxetina.",
+    },
+    footnote:
+      "Las marcas indican dónde se encuentra también cada ingrediente activo. QUINT es un producto compuesto y no es igual ni equivalente a ningún producto aprobado por la FDA. Se necesita estimulación sexual y la respuesta varía de una persona a otra. Viagra®, Cialis®, Uprima® y Priligy® son marcas registradas de sus respectivos propietarios; FindRxNow no está afiliado a ellos ni cuenta con su respaldo.",
+    cta: "Comenzar la evaluación de 7 preguntas",
+    convergeLabel: "Cinco activos combinados en una tableta",
+  },
+  delivery: {
+    eyebrow: "ENTREGA DISCRETA",
+    title: "En tu puerta en 7 días.",
+    lead: "Aprobado hoy, preparado esta semana, en tus manos el día 7. Caja sin marcas, sin etiqueta de farmacia por fuera.",
+    packageAlt: "Caja de entrega de QUINT en empaque discreto",
+    timelineLabel: "Cronología de la entrega",
+    steps: [
+      { day: "DÍA 0", title: "Evaluación", body: "7 preguntas, resultado inmediato." },
+      {
+        day: "DÍA 1",
+        title: "Revisión médica",
+        body: "Un profesional médico con licencia revisa tu caso y emite la receta si es apropiado.",
+      },
+      {
+        day: "DÍA 2–5",
+        title: "Preparado y enviado",
+        body: "Una farmacia con licencia en EE. UU. lo prepara a la medida como medicamento compuesto y lo envía con seguimiento.",
+      },
+      { day: "DÍA 7", title: "Entregado", body: "Empaque discreto. Nada en el exterior indica lo que hay dentro." },
+    ],
+    badges: ["CON SEGUIMIENTO", "SIN FIRMA", "EMPAQUE DISCRETO"],
+  },
+  faq: {
+    eyebrow: "PREGUNTAS",
+    title: "Preguntas frecuentes",
+    items: [
+      {
+        question: "¿Qué contiene QUINT?",
+        answer:
+          "QUINT es una tableta sublingual compuesta que contiene sildenafil, tadalafilo, apomorfina, oxitocina y dapoxetina. Las concentraciones las define el profesional médico que te la receta.",
+      },
+      {
+        question: "¿Para quién es la dapoxetina?",
+        answer:
+          "La dapoxetina es para hombres que además terminan antes de lo que quisieran. En un ensayo con 495 hombres, añadirla a un medicamento para la DE prolongó el tiempo promedio hasta la eyaculación a 5.2 minutos frente a 3.4 con placebo. Si tu única preocupación es la firmeza, tu profesional médico puede sugerirte una formulación sin ella.",
+      },
+    ],
   },
   safety: {
     eyebrow: "Seguridad",
@@ -138,6 +201,14 @@ const es: Dictionary = {
         title: "Efectos secundarios comunes",
         body: "Pueden presentarse dolor de cabeza, enrojecimiento, malestar estomacal, congestión nasal, dolor de espalda o muscular, mareo y cambios en la visión.",
       },
+      {
+        title: "Efectos secundarios de la dapoxetina",
+        body: "Los efectos secundarios más comunes de la dapoxetina son náuseas, dolor de cabeza, diarrea y mareo.",
+      },
+      {
+        title: "Interacciones de la dapoxetina",
+        body: "La dapoxetina no debe combinarse con otros ISRS, IRSN, IMAO, tioridazina, litio, tramadol ni inhibidores potentes del CYP3A4 sin que lo revise tu profesional médico.",
+      },
     ],
     more: "Esta no es una lista completa de riesgos. Los medicamentos para la DE no protegen contra las infecciones de transmisión sexual. Lee la información de prescripción completa y pregunta a tu profesional médico cualquier duda.",
     labels: { viagra: "Información de prescripción de Viagra®", cialis: "Información de prescripción de Cialis®" },
@@ -153,8 +224,13 @@ const es: Dictionary = {
     telehealth: "Consentimiento de telemedicina",
     hipaa: "Aviso HIPAA",
     safety: "Información de seguridad",
+    faq: "Preguntas frecuentes",
+    compliance: [
+      "QUINT es un producto compuesto. Los productos compuestos no están aprobados ni evaluados por la FDA en cuanto a su seguridad, eficacia o calidad, y no son versiones genéricas de ningún medicamento aprobado por la FDA. Solo se emite una receta si un profesional médico con licencia determina que es apropiado después de tu evaluación en línea. Los resultados individuales varían.",
+      "La dapoxetina está aprobada para la eyaculación precoz en la UE y en muchos otros países, pero no está aprobada por la FDA en los Estados Unidos. Los datos clínicos mostrados se obtuvieron en hombres con eyaculación precoz y disfunción eréctil que ya tomaban un inhibidor de la PDE5.",
+    ],
     disclaimer:
-      "FindRxNow ofrece evaluaciones médicas en línea para la disfunción eréctil. El tratamiento con receta está disponible solo si un profesional médico con licencia determina que es apropiado para ti. No tomes medicamentos para la DE con nitratos ni con riociguat. La información de este sitio es educativa y no constituye consejo médico. Viagra® y Cialis® son marcas registradas de sus respectivos propietarios; FindRxNow no está afiliado a ellos ni cuenta con su respaldo.",
+      "FindRxNow ofrece evaluaciones médicas en línea para la disfunción eréctil. El tratamiento con receta está disponible solo si un profesional médico con licencia determina que es apropiado para ti. No tomes medicamentos para la DE con nitratos ni con riociguat. La información de este sitio es educativa y no constituye consejo médico. Viagra®, Cialis®, Uprima® y Priligy® son marcas registradas de sus respectivos propietarios; FindRxNow no está afiliado a ellos ni cuenta con su respaldo.",
     copyright: "© 2026 FindRxNow. Todos los derechos reservados.",
   },
   assessment: {

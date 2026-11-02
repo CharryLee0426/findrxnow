@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="g" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2563eb"/>
-      <stop offset="0.6" stop-color="#5b8bff"/>
-      <stop offset="1" stop-color="#ff8a4c"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="9" fill="url(#g)"/>
-  <path d="M6.5 16.5h4l2.2-5 3.6 11 3.1-8.5 1.6 2.5h4.5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#111A33"/><stop offset="1" stop-color="#070B16"/></linearGradient>
+<radialGradient id="g" cx="16" cy="17" r="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2B7FFF" stop-opacity="0.45"/><stop offset="1" stop-color="#2B7FFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="v" x1="0" y1="8.35" x2="0" y2="22.35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9ECFF"/><stop offset="0.25" stop-color="#8FD0FF"/><stop offset="0.6" stop-color="#2B7FFF"/><stop offset="1" stop-color="#1550C2"/></linearGradient>
+<linearGradient id="f" x1="0" y1="9.65" x2="0" y2="21.05" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6FB8FF"/><stop offset="0.45" stop-color="#2F82FF"/><stop offset="1" stop-color="#2472F0"/></linearGradient>
+</defs>
+<rect width="32" height="32" rx="7" fill="url(#b)"/>
+<rect width="32" height="32" rx="7" fill="url(#g)"/>
+<rect x="0.5" y="0.5" width="31" height="31" rx="6.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+<g transform="rotate(-24 16 16)">
+<path d="M9 9.65H23A7 7 0 0 1 23 23.65H9A7 7 0 0 1 9 9.65Z" fill="#0C348A"/>
+<path d="M9 8.35H23A7 7 0 0 1 23 22.35H9A7 7 0 0 1 9 8.35Z" fill="url(#v)"/>
+<path d="M9 9.65H23A5.7 5.7 0 0 1 23 21.05H9A5.7 5.7 0 0 1 9 9.65Z" fill="url(#f)"/>
+<path d="M19.91 20.66L18.32 20.66L17.62 19.78Q17.33 19.92 16.92 20.00Q16.50 20.07 16.01 20.07L16.01 20.07Q14.67 20.07 13.69 19.47Q12.71 18.86 12.18 17.80Q11.64 16.74 11.64 15.36L11.64 15.36Q11.64 14.01 12.14 12.94Q12.65 11.88 13.62 11.25Q14.59 10.63 16.01 10.63L16.01 10.63Q17.42 10.63 18.39 11.25Q19.37 11.88 19.86 12.94Q20.36 14.01 20.36 15.36L20.36 15.36Q20.36 16.62 19.93 17.58Q19.51 18.53 18.72 19.17L18.72 19.17L19.91 20.66ZM16.01 18.44L16.01 18.44Q16.17 18.44 16.31 18.42Q16.45 18.40 16.58 18.35L16.58 18.35L15.32 16.81L16.92 16.81L17.58 17.69Q17.97 17.34 18.16 16.77Q18.36 16.20 18.36 15.36L18.36 15.36Q18.36 14.54 18.11 13.83Q17.86 13.12 17.34 12.69Q16.82 12.26 16.01 12.26L16.01 12.26Q15.18 12.26 14.66 12.69Q14.14 13.12 13.89 13.83Q13.64 14.54 13.64 15.36L13.64 15.36Q13.64 16.18 13.89 16.88Q14.14 17.59 14.66 18.02Q15.19 18.44 16.01 18.44Z" fill="#D2ECFF" fill-opacity="0.55" transform="translate(0 0.45)"/>
+<path d="M19.91 20.66L18.32 20.66L17.62 19.78Q17.33 19.92 16.92 20.00Q16.50 20.07 16.01 20.07L16.01 20.07Q14.67 20.07 13.69 19.47Q12.71 18.86 12.18 17.80Q11.64 16.74 11.64 15.36L11.64 15.36Q11.64 14.01 12.14 12.94Q12.65 11.88 13.62 11.25Q14.59 10.63 16.01 10.63L16.01 10.63Q17.42 10.63 18.39 11.25Q19.37 11.88 19.86 12.94Q20.36 14.01 20.36 15.36L20.36 15.36Q20.36 16.62 19.93 17.58Q19.51 18.53 18.72 19.17L18.72 19.17L19.91 20.66ZM16.01 18.44L16.01 18.44Q16.17 18.44 16.31 18.42Q16.45 18.40 16.58 18.35L16.58 18.35L15.32 16.81L16.92 16.81L17.58 17.69Q17.97 17.34 18.16 16.77Q18.36 16.20 18.36 15.36L18.36 15.36Q18.36 14.54 18.11 13.83Q17.86 13.12 17.34 12.69Q16.82 12.26 16.01 12.26L16.01 12.26Q15.18 12.26 14.66 12.69Q14.14 13.12 13.89 13.83Q13.64 14.54 13.64 15.36L13.64 15.36Q13.64 16.18 13.89 16.88Q14.14 17.59 14.66 18.02Q15.19 18.44 16.01 18.44Z" fill="#0B3596"/>
+</g>
 </svg>
