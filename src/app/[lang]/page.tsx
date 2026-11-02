@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { lang as langParam } from "next/root-params";
-import { Benefits } from "@/components/home/benefits";
 import { Comparison } from "@/components/home/comparison";
 import { Hero } from "@/components/home/hero";
 import { Process } from "@/components/home/process";
 import { SafetyInfo } from "@/components/home/safety-info";
-import { Science } from "@/components/home/science";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
@@ -32,8 +30,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Navbar />
       <main id="main">
         <Hero t={t} locale={lang} />
-        <Science t={t} />
-        <Benefits t={t} />
         <Comparison t={t} />
         <Process t={t} locale={lang} />
         <SafetyInfo t={t} />

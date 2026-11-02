@@ -9,7 +9,7 @@ import { localizedPath } from "@/lib/i18n/config";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 
-const SECTIONS = ["science", "compare", "process", "safety"] as const;
+const SECTIONS = ["compare", "process", "safety"] as const;
 
 export function Navbar() {
   const { locale, t } = useI18n();

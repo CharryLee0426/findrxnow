@@ -12,7 +12,6 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
     {
       title: f.product,
       links: [
-        { label: t.nav.science, href: localizedPath(locale, "/#science") },
         { label: t.nav.compare, href: localizedPath(locale, "/#compare") },
         { label: t.nav.process, href: localizedPath(locale, "/#process") },
         { label: f.safety, href: localizedPath(locale, "/#safety") },

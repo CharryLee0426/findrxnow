@@ -5,9 +5,7 @@
       <stop offset="1" stop-color="#2563eb"/>
     </linearGradient>
   </defs>
+  <!-- Abstract monogram placeholder for the QA console's mock user: no depiction of a person. -->
   <rect width="96" height="96" fill="url(#bg)"/>
-  <circle cx="48" cy="38" r="17" fill="#f3d2b5"/>
-  <path d="M31 33c0-11 8-17 17-17s17 6 17 15c-4-3-9-5-17-5s-13 3-17 7Z" fill="#3b2a20"/>
-  <path d="M14 96c2-19 16-30 34-30s32 11 34 30Z" fill="#0b1020"/>
-  <path d="M40 66l8 10 8-10" fill="#ffffff"/>
+  <path d="M28 66V30h6l14 20 14-20h6v36h-7V42L48 61 35 42v24z" fill="#ffffff"/>
 </svg>
