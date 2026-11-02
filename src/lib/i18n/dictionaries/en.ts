@@ -33,6 +33,11 @@ const en = {
     start: "Start assessment",
     wordmarkBy: "by FindRxNow",
   },
+  voiceAgent: {
+    cta: "Talk to our voice agent",
+    short: "Voice agent",
+    newTab: "opens in a new tab",
+  },
   hero: {
     eyebrow: "PRESCRIPTION ED TREATMENT · 100% ONLINE",
     title: "Five actives. One tablet.",

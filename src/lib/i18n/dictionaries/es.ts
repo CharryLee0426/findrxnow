@@ -35,6 +35,11 @@ const es: Dictionary = {
     start: "Comenzar evaluación",
     wordmarkBy: "de FindRxNow",
   },
+  voiceAgent: {
+    cta: "Habla con nuestro agente de voz",
+    short: "Agente de voz",
+    newTab: "se abre en una pestaña nueva",
+  },
   hero: {
     eyebrow: "TRATAMIENTO CON RECETA PARA LA DE · 100\u00a0% EN LÍNEA",
     title: "Cinco activos. Una tableta.",

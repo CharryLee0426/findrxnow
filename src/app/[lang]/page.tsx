@@ -8,11 +8,13 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { QuintSection } from "@/components/landing/quint-section";
 import { SafetyFaq } from "@/components/landing/safety-faq";
 import { StatTiles } from "@/components/landing/stat-tiles";
+import { VoiceAgentEntrance } from "@/components/landing/voice-agent-entrance";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { defaultLocale, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localeAlternates } from "@/lib/i18n/metadata";
+import { voiceAgentUrl } from "@/lib/voice-agent";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await langParam();
@@ -40,6 +42,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
+  const voiceHref = voiceAgentUrl();
 
   return (
     <div className={`theme-quint ${landingFontVariables}`}>
@@ -55,6 +58,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <QuintSection t={t} locale={lang} />
         <DeliverySection t={t} />
         <SafetyFaq t={t} />
+        {voiceHref && <VoiceAgentEntrance href={voiceHref} t={t} />}
       </main>
       <Footer t={t} locale={lang} />
     </div>

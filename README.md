@@ -22,6 +22,8 @@ npm run dev      # Next.js on http://localhost:3000
 
 `.env.local` (git-ignored) holds the Clerk keys, the Convex deployment and `ENABLE_INTERNAL_TOOLS`. Browse stored data with `npx convex dashboard`.
 
+The homepage has a floating "Talk to our voice agent" button that opens the Duplex Voice Lab, a separate app (`duplex_voice_agent/server.py`), in a new tab. In `next dev` it points at http://localhost:7860. Set `VOICE_AGENT_URL` to point it elsewhere; production builds show the button only when it is set.
+
 Deploy the working tree with `npx vercel deploy` (preview). Convex functions are not deployed by Vercel builds; `npm run convex` pushes them.
 
 ## Routes
