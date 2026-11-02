@@ -6,6 +6,93 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /*
+   * QUINT landing theme (spec §2). Utilities resolve the raw tokens defined on `.theme-quint` below,
+   * so they only take effect inside the landing page. Names that already exist site-wide
+   * (brand-*, line, shadow-glow) are mirrored under quint-* / hairline / quint-glow instead.
+   */
+  --font-quint: var(--font-geist, "Geist"), var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-quint-mono: var(--font-geist-mono, "Geist Mono"), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-hairline: var(--line);
+  --color-text-1: var(--text-1);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-quint-500: var(--brand-500);
+  --color-quint-400: var(--brand-400);
+  --color-quint-300: var(--brand-300);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-success: var(--success);
+  --shadow-quint-glow: var(--glow);
+  --radius-pill: var(--radius-pill);
+}
+
+/*
+ * Spec §2 type scale, mobile (390 px) → desktop (1280 px), interpolated linearly in between and clamped outside.
+ * Each role sets size, line height, tracking and weight: `text-display`, `text-h2`, `text-h3`, `text-stat`,
+ * `text-body-lg`, `text-body`, `text-eyebrow`, `text-button`.
+ */
+@theme {
+  --text-display: clamp(44px, calc(44px + (100vw - 390px) * 0.03146), 72px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 650;
+
+  --text-h2: clamp(34px, calc(34px + (100vw - 390px) * 0.02022), 52px);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: clamp(22px, calc(22px + (100vw - 390px) * 0.00674), 28px);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-stat: clamp(56px, calc(56px + (100vw - 390px) * 0.04494), 96px);
+  --text-stat--line-height: 0.95;
+  --text-stat--letter-spacing: -0.04em;
+  --text-stat--font-weight: 700;
+
+  --text-body-lg: clamp(18px, calc(18px + (100vw - 390px) * 0.00225), 20px);
+  --text-body-lg--line-height: 1.55;
+  --text-body-lg--letter-spacing: 0;
+
+  --text-body: clamp(17px, calc(17px + (100vw - 390px) * 0.00112), 18px);
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0;
+
+  --text-eyebrow: clamp(12px, calc(12px + (100vw - 390px) * 0.00112), 13px);
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow--font-weight: 500;
+
+  --text-button: clamp(16px, calc(16px + (100vw - 390px) * 0.00112), 17px);
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0;
+  --text-button--font-weight: 600;
+
+  /* Legal and study fine print (spec §4: 15 px, --text-2). The only running text allowed under 17 px. */
+  --text-fine: 15px;
+  --text-fine--line-height: 1.6;
+
+  --animate-quint-pulse: quint-pulse 1.6s ease-out infinite;
+
+  @keyframes quint-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(62 230 165 / 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgb(62 230 165 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(62 230 165 / 0);
+    }
+  }
 }
 
 @theme {
@@ -175,5 +262,222 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * QUINT landing theme — spec §2 "midnight" tokens.
+ * Scoped to `.theme-quint` (the landing page root) rather than :root: --radius-md / --radius-lg would
+ * otherwise override Tailwind's rounded-md / rounded-lg on the questionnaire and other light pages.
+ * ---------------------------------------------------------------------------------------------- */
+.theme-quint {
+  --bg-0: #05070d; /* page background */
+  --bg-1: #0b1020; /* alternate section */
+  --bg-2: #111a33; /* card surface */
+  --line: rgba(255, 255, 255, 0.08);
+  --text-1: #f3f6ff;
+  --text-2: #a7b3d1;
+  --text-3: #6b7797;
+  --brand-500: #2b7fff; /* QUINT blue */
+  --brand-400: #5aa6ff;
+  --brand-300: #8fd0ff;
+  --accent-cyan: #7cf2ff;
+  --success: #3ee6a5;
+  --glow: 0 0 80px rgba(43, 127, 255, 0.35);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --section-y: clamp(64px, 9vw, 120px);
+  --container: 1200px;
+  --gutter: 20px;
+
+  color-scheme: dark;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  color: var(--text-1);
+  font-family: var(--font-quint);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Overscroll and the area under the fixed nav match the page instead of flashing white. */
+html:has(.theme-quint),
+body:has(.theme-quint) {
+  background: #05070d;
+}
+
+.theme-quint ::selection {
+  background: rgba(43, 127, 255, 0.35);
+  color: #ffffff;
+}
+
+.theme-quint :focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Centered 1200 px container with 20 px gutters (wider gutters from tablet up). */
+  .q-container {
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  @media (min-width: 768px) {
+    .q-container {
+      max-width: calc(var(--container) + 64px);
+      padding-inline: 32px;
+    }
+  }
+
+  /* Section band: --section-y padding plus a 3 % feTurbulence noise overlay so gradients don't band. */
+  .q-section {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--section-y);
+  }
+  .q-section::before,
+  .q-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hero backdrop: radial blue glow plus a 64 px grid that fades out toward the edges. */
+  .q-hero-glow {
+    background: radial-gradient(60% 50% at 50% 35%, rgba(43, 127, 255, 0.28), transparent 70%);
+  }
+  .q-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  /* Glass card: translucent surface, hairline border; blue border and glow on hover. */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    transition:
+      border-color 200ms ease-out,
+      box-shadow 200ms ease-out;
+  }
+  .glass-card:hover {
+    border-color: rgba(90, 166, 255, 0.5);
+    box-shadow: var(--glow);
+  }
+
+  /* Buttons: 52 px pill, button type role. */
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding-inline: 28px;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-button);
+    font-weight: var(--text-button--font-weight);
+    line-height: var(--text-button--line-height);
+    white-space: nowrap;
+    transition:
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, #2b7fff, #5aa6ff);
+    color: #ffffff;
+    text-shadow: 0 1px 1px rgba(5, 7, 13, 0.25);
+  }
+  .btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: var(--glow);
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text-1);
+  }
+  .btn-secondary:hover {
+    transform: scale(1.02);
+    border-color: rgba(90, 166, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* Eyebrow: mono uppercase label in --brand-300 led by a 6 px --brand-400 dot. */
+  .q-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-quint-mono);
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    text-transform: uppercase;
+    color: var(--brand-300);
+  }
+  .q-eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 999px;
+    background: var(--brand-400);
+    box-shadow: 0 0 10px rgba(90, 166, 255, 0.8);
+  }
+
+  /* Badge: pill, translucent blue fill, --brand-300 text, 13 px. */
+  .q-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(43, 127, 255, 0.15);
+    color: var(--brand-300);
+    font-family: var(--font-quint-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .q-mono {
+    font-family: var(--font-quint-mono);
+  }
+}
+
+/*
+ * Scroll reveals are driven by framer-motion (opacity 0→1, y 24→0). The server renders the hidden start
+ * state inline, so these overrides keep content visible when motion is reduced and, via the <noscript>
+ * copy in the landing page, when JavaScript is off.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -5,3 +5,6 @@
 node_modules
 research_notes
 reports
+
+# Phase screenshots (spec §8) are for review, not for the deployed site
+screenshots
