@@ -55,6 +55,17 @@ The account page shows a "Your QUINT plan" card, and a "Start QUINT now" button 
 - **Testing**: pay with `4242 4242 4242 4242`, any future expiry and any CVC.
 - **Not built yet**: webhooks (fulfilment, failed-payment emails, syncing status into Convex) and refunds when a provider declines, which are done by hand in the Stripe dashboard for now. Preview deployments sit behind Vercel deployment protection, so a webhook endpoint there needs a protection-bypass secret.
 
+## Support chat
+
+A round chat button sits bottom-right on every page (not inside the internal console's preview frames) and opens a support assistant. It is the text layer of the Duplex Voice Lab phone agent (`duplex_voice_agent`, which is unchanged and still runs on its own): Claude Haiku 5.5 with a hand-off tool, rewritten for the FindRxNow site and without the phone, speech-to-text and text-to-speech.
+
+- **Env vars**: `ANTHROPIC_API_KEY` turns it on. Without it the button isn't rendered and `/api/support-chat` answers 503, so it also has to be set on Vercel for the chat to appear there. `SUPPORT_AGENT_MODEL` (default `claude-haiku-5-5`) and `SUPPORT_AGENT_EFFORT` (default `medium`) override the model and effort.
+- **Code**: the instructions are in `src/lib/support-agent/prompt.ts` and the tool loop in `agent.ts`. The endpoint is `src/app/api/support-chat/route.ts`, which streams newline-delimited JSON. The widget is `src/components/support/support-chat.tsx`.
+- **What it knows**: the site's flows, plus the visitor's page, sign-in state, the live QUINT price and the support email (when set) with each message. It can't see accounts, assessments, orders or payments.
+- **Live rep**: when the visitor asks for a person, or the agent can't help (order status, refunds, prescription questions, or a request it declines), it calls `transfer_to_human` and the panel shows "Contacting a live rep…". The chat keeps working while that shows. **Nothing is routed anywhere yet**: there is no rep desk, so the status stays until the visitor starts a new chat. Before launch, connect a real queue where `agent.ts` handles the tool call, or change the copy.
+- **Not built yet**: rate limiting. The endpoint refuses requests from other sites' pages (Origin check) and caps message and conversation size, but a script can still call it. Add a per-IP limit before launch.
+- Conversations live in the visitor's tab (sessionStorage) and survive navigation and a language switch. The server keeps nothing.
+
 ## Testing sign-up without real email
 
 Dev Clerk instances accept any address containing `+clerk_test` (e.g. `jane+clerk_test@example.com`) with the verification code `424242`.

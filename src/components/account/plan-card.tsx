@@ -6,7 +6,7 @@ import type { HealthCondition } from "@/lib/assessment";
 import { getPlanState, type PlanSubscription } from "@/lib/billing";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { format, formatList } from "@/lib/i18n/format";
+import { format, formatList, formatPrice } from "@/lib/i18n/format";
 import { getQuintPrice, getStripe, isStripeTestMode } from "@/lib/stripe";
 import { LocalDate } from "./local-date";
 import { PlanSubmit } from "./plan-submit";
@@ -15,14 +15,6 @@ type Notice = "success" | "successReview" | "successFlagged" | "cancelled" | "al
 const QUERY_NOTICES = new Set<Notice>(["success", "cancelled", "already", "ineligible", "unavailable"]);
 
 const CARD = "rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-line sm:p-8";
-
-function formatPrice(unitAmount: number, currency: string, locale: Locale) {
-  return new Intl.NumberFormat(locale === "es" ? "es-US" : "en-US", {
-    style: "currency",
-    currency: currency.toUpperCase(),
-    minimumFractionDigits: unitAmount % 100 === 0 ? 0 : 2,
-  }).format(unitAmount / 100);
-}
 
 function MessageCard({ title, message }: { title: string; message: string }) {
   return (

@@ -91,7 +91,11 @@ export function Navbar() {
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
-    const behind = [document.getElementById("main"), document.querySelector<HTMLElement>(".theme-quint > footer")].filter(
+    const behind = [
+      document.getElementById("main"),
+      document.querySelector<HTMLElement>(".theme-quint > footer"),
+      document.getElementById("support-chat-launcher"),
+    ].filter(
       (el): el is HTMLElement => el !== null,
     );
     behind.forEach((el) => {

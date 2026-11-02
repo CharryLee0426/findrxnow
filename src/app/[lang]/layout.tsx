@@ -6,11 +6,13 @@ import { lang as langParam } from "next/root-params";
 import { ConvexClientProvider } from "@/components/providers/convex-client-provider";
 import { I18nProvider } from "@/components/providers/i18n-provider";
 import { SessionSync } from "@/components/providers/session-sync";
+import { SupportChat } from "@/components/support/support-chat";
 import { clerkAppearance } from "@/lib/clerk-appearance";
 import { clerkLocalization } from "@/lib/clerk-localization";
 import { defaultLocale, isLocale, localizedPath, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SITE_NAME } from "@/lib/site";
+import { supportAgentEnabled } from "@/lib/support-agent/config";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -59,6 +61,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <I18nProvider locale={lang} dictionary={t}>
               <SessionSync />
               {children}
+              {supportAgentEnabled() && <SupportChat />}
             </I18nProvider>
           </ConvexClientProvider>
         </ClerkProvider>
