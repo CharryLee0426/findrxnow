@@ -9,7 +9,11 @@
  */
 
 import type * as assessments from "../assessments.js";
+import type * as http from "../http.js";
+import type * as lib_admin from "../lib/admin.js";
 import type * as lib_users from "../lib/users.js";
+import type * as payments from "../payments.js";
+import type * as stripe from "../stripe.js";
 import type * as users from "../users.js";
 import type * as validators from "../validators.js";
 
@@ -21,7 +25,11 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   assessments: typeof assessments;
+  http: typeof http;
+  "lib/admin": typeof lib_admin;
   "lib/users": typeof lib_users;
+  payments: typeof payments;
+  stripe: typeof stripe;
   users: typeof users;
   validators: typeof validators;
 }>;

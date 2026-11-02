@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { AGE_RANGES, HEALTH_CONDITIONS, SEVERITIES, SHIM_VALUES } from "../src/lib/assessment";
+import { ORDER_STATUSES, type OrderStatus } from "../src/lib/billing";
 import { locales } from "../src/lib/i18n/config";
 
 function literals<T extends string | number>(values: readonly T[]) {
@@ -9,6 +10,9 @@ function literals<T extends string | number>(values: readonly T[]) {
 export const localeValidator = literals(locales);
 export const severityValidator = literals(SEVERITIES);
 export const conditionValidator = literals(HEALTH_CONDITIONS);
+
+export type { OrderStatus };
+export const orderStatusValidator = literals(ORDER_STATUSES);
 
 const shimValue = literals(SHIM_VALUES);
 

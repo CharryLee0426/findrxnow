@@ -22,6 +22,7 @@ import { localizedPath } from "@/lib/i18n/config";
 import { format, formatDate } from "@/lib/i18n/format";
 import type { StepStatus, TreatmentProgress } from "@/lib/progress";
 import { SUPPORT_EMAIL } from "@/lib/site";
+import { PaymentCard, type DashboardPayments } from "./payment-card";
 
 export type SignInProvider = "email" | "google" | "apple" | "facebook" | "x";
 
@@ -60,6 +61,7 @@ export function DashboardView({
   assessment,
   assessmentLoading = false,
   progress,
+  payments,
   onManageAccount,
   onSignOut,
 }: {
@@ -67,6 +69,8 @@ export function DashboardView({
   assessment: DashboardAssessment | null;
   assessmentLoading?: boolean;
   progress: TreatmentProgress;
+  /** Omitted in previews that don't exercise payments. */
+  payments?: DashboardPayments;
   onManageAccount?: () => void;
   onSignOut?: () => void;
 }) {
@@ -85,7 +89,7 @@ export function DashboardView({
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <ProgressCard progress={progress} assessment={assessment} assessmentLoading={assessmentLoading} />
-        <ProfileCard profile={profile} onManageAccount={onManageAccount} onSignOut={onSignOut} />
+        <ProfileCard profile={profile} payments={payments} onManageAccount={onManageAccount} onSignOut={onSignOut} />
       </div>
     </div>
   );
@@ -300,10 +304,12 @@ function ReviewTimeline() {
 
 function ProfileCard({
   profile,
+  payments,
   onManageAccount,
   onSignOut,
 }: {
   profile: DashboardProfile;
+  payments?: DashboardPayments;
   onManageAccount?: () => void;
   onSignOut?: () => void;
 }) {
@@ -347,6 +353,7 @@ function ProfileCard({
 
   return (
     <aside className="space-y-6">
+      {payments && <PaymentCard payments={payments} />}
       <section className="rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-line sm:p-7" aria-labelledby="profile-title">
         <h2 id="profile-title" className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
           {acc.profileTitle}
