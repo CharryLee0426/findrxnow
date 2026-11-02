@@ -6,6 +6,20 @@ export const SITE_NAME = "FindRxNow";
  */
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null;
 
+/**
+ * Legal pages linked from the footer's bottom bar. None of them exist yet: each stays "#" until counsel
+ * supplies the document and its page is published — then set the path here (e.g. "/legal/terms").
+ */
+export const LEGAL_LINKS = {
+  terms: "#",
+  privacy: "#",
+  privacyPractices: "#",
+  refunds: "#",
+  medicalConsent: "#",
+  california: "#",
+  billOfRights: "#",
+} as const;
+
 /** Public sources behind the evidence and safety copy. */
 export const EVIDENCE_LINKS = {
   mechanism: "https://pubmed.ncbi.nlm.nih.gov/1378650/",

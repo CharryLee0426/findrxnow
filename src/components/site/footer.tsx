@@ -4,12 +4,13 @@ import { QuintWordmark } from "@/components/landing/quint-wordmark";
 import { Mail } from "@/components/ui/icons";
 import { localizedPath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { LEGAL_LINKS, SUPPORT_EMAIL } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
 
 /**
  * Landing-page footer (spec §3 section 9, §7): the two compliance paragraphs come first, above the links,
- * then the wordmark and link columns, the site disclaimer, and the copyright + language row.
+ * then the wordmark and link columns, the site disclaimer, and a bottom bar with the seven legal links,
+ * the copyright and the language switcher.
  */
 export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
   const f = t.footer;
@@ -35,17 +36,8 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
         { label: t.common.myAccount, href: localizedPath(locale, "/account") },
       ],
     },
-    {
-      id: "footer-legal",
-      title: f.legal,
-      links: [
-        { label: f.terms, href: "#" },
-        { label: f.privacy, href: "#" },
-        { label: f.telehealth, href: "#" },
-        { label: f.hipaa, href: "#" },
-      ],
-    },
   ];
+  const legalKeys = ["terms", "privacy", "privacyPractices", "refunds", "medicalConsent", "california", "billOfRights"] as const;
 
   return (
     <footer className="q-noise relative isolate overflow-hidden border-t border-hairline bg-bg-0">
@@ -85,7 +77,7 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:gap-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:col-span-6 lg:col-start-7 lg:gap-8">
             {columns.map((column) => (
               <div key={column.id}>
                 <p id={column.id} className="q-eyebrow">
@@ -112,9 +104,33 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
           <p className="max-w-[110ch] text-fine text-text-2">{f.disclaimer}</p>
         </div>
 
-        <div className="mt-8 flex flex-col-reverse items-start justify-between gap-5 sm:flex-row sm:items-center">
-          <p className="text-fine text-text-2">{f.copyright}</p>
-          <LanguageSwitcher tone="quint" />
+        {/*
+          Bottom bar: legal links separated by hairline dividers, then copyright + language.
+          The list is pulled 13 px left inside a clipping box, so the divider that starts each wrapped line is
+          hidden and every line begins flush with the copyright; the box's 8 px padding keeps focus rings visible.
+        */}
+        <div className="mt-8 border-t border-hairline pt-5">
+          <nav aria-label={f.legal} className="-mx-2 -my-1 overflow-hidden px-2 py-1">
+            <ul className="-ml-[13px] flex flex-wrap items-center">
+              {legalKeys.map((key) => (
+                <li
+                  key={key}
+                  className="relative pl-[13px] pr-3 before:absolute before:left-0 before:top-1/2 before:h-3.5 before:w-px before:-translate-y-1/2 before:bg-white/20"
+                >
+                  <Link
+                    href={LEGAL_LINKS[key]}
+                    className="inline-flex min-h-11 items-center rounded-sm text-fine text-text-2 transition-colors duration-200 hover:text-text-1"
+                  >
+                    {f.legalLinks[key]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-4 flex flex-col-reverse items-start justify-between gap-5 sm:flex-row sm:items-center">
+            <p className="text-fine text-text-2">{f.copyright}</p>
+            <LanguageSwitcher tone="quint" />
+          </div>
         </div>
       </div>
 
